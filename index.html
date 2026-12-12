@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shadowing</title>
+<meta name="description" content="Ghi âm, nghe lại và chấm phát âm tiếng Anh khi luyện shadowing.">
+<meta name="theme-color" content="#0f1218">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shadowing">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;--ink:#12141a;--mute:#5b6272;--line:#d6dae3;--soft:#f3f5f9;--card:#ffffff;
+  --blue:#2f5bea;--blue-ink:#1d3fb8;--blue-soft:#eaf0ff;--red:#e5484d;--red-ink:#a3191e;--red-soft:#fff3f3;
+  --green:#1f9d63;--green-ink:#12643f;--green-soft:#eefaf3;--yel:#d9a400;--yel-ink:#7a5600;--yel-soft:#fff1c2;
+  --purple-ink:#5a3fc0;--purple-soft:#efe9ff;--ring:#e6eaf2;
+  --w-g-bg:#e3f6ec;--w-y-bg:#fff1c2;--w-r-bg:#ffe1e1;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){
+  --bg:#0f1218;--ink:#eef1f6;--mute:#a9b1c0;--line:#333a48;--soft:#1a1f29;--card:#141922;
+  --blue:#5b80ff;--blue-ink:#a9bdff;--blue-soft:#1b2540;--red:#f2575c;--red-ink:#ff9a9d;--red-soft:#2a1719;
+  --green:#3cc47f;--green-ink:#7fe0ad;--green-soft:#13261c;--yel:#e8b923;--yel-ink:#f3d36e;--yel-soft:#2b2410;
+  --purple-ink:#c3b2ff;--purple-soft:#241d3d;--ring:#2a3140;
+  --w-g-bg:#173525;--w-y-bg:#3a3012;--w-r-bg:#3e1d1f;
+}}
+:root[data-theme=dark]{
+  --bg:#0f1218;--ink:#eef1f6;--mute:#a9b1c0;--line:#333a48;--soft:#1a1f29;--card:#141922;
+  --blue:#5b80ff;--blue-ink:#a9bdff;--blue-soft:#1b2540;--red:#f2575c;--red-ink:#ff9a9d;--red-soft:#2a1719;
+  --green:#3cc47f;--green-ink:#7fe0ad;--green-soft:#13261c;--yel:#e8b923;--yel-ink:#f3d36e;--yel-soft:#2b2410;
+  --purple-ink:#c3b2ff;--purple-soft:#241d3d;--ring:#2a3140;
+  --w-g-bg:#173525;--w-y-bg:#3a3012;--w-r-bg:#3e1d1f;
+  color-scheme:dark;
+}
+:root[data-theme=light]{color-scheme:light}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'Be Vietnam Pro',system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[role=slider]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.ipa{font-family:'Noto Sans','Segoe UI','Lucida Sans Unicode',sans-serif}
+.app{min-height:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.view{display:none;flex-direction:column;gap:18px;padding:16px 18px 28px;max-width:560px;margin:0 auto;min-height:100dvh}
+body[data-view=record] #v-record,body[data-view=play] #v-play,body[data-view=edit] #v-edit,body[data-view=result] #v-result{display:flex}
+.cols{display:contents}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px}
+.top h1,.top h2{margin:0;font-size:20px;font-weight:700;line-height:1.2}
+.row{display:flex;align-items:center;gap:8px}
+.icon-btn{width:44px;height:44px;border-radius:22px;border:0;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none}
+.pill{height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;white-space:nowrap}
+.btn{height:56px;border-radius:14px;border:0;font-size:17px;font-weight:700;padding:0 16px;width:100%}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.rec{background:var(--red);color:#fff}
+.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:16px}
+.btn.soft{background:var(--blue-soft);border:1px solid var(--blue);color:var(--blue-ink);font-size:16px}
+.label{font-size:14px;font-weight:600;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);line-height:1.45}
+.box{background:var(--soft);border-radius:14px;padding:14px 16px}
+.hidden{display:none!important}
+.spinner{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;display:inline-block;animation:spin .8s linear infinite;vertical-align:-3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* alert */
+#alert{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));width:min(540px,calc(100% - 24px));z-index:60;background:#2a1213;color:#ffe4e5;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:15px;line-height:1.45}
+#alert.info{background:#12233f;color:#e2ebff}
+#alert .msg{flex:1}
+#alert button{flex:none;height:36px;border-radius:10px;border:0;padding:0 12px;font-weight:600;font-size:14px}
+#alert .act{background:#fff;color:#12141a}
+#alert .x{background:transparent;color:inherit;width:36px;padding:0;font-size:20px}
+</style>
+</head>
+<body data-view="record">
+<div id="alert" class="hidden" role="alert"><div class="msg"></div><button class="act hidden"></button><button class="x" aria-label="Đóng">×</button></div>
+
+<div class="app">
+<div class="cols">
+<!-- ============ RECORD ============ -->
+<style>
+#v-record{background:var(--bg)}
+.rec-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:12px 0}
+#timer{font-size:56px;font-weight:600;letter-spacing:1px;font-variant-numeric:tabular-nums;line-height:1.05}
+#recState{font-size:15px;color:var(--mute);display:flex;align-items:center;gap:8px;text-align:center}
+#recState .dot{width:10px;height:10px;border-radius:5px;background:var(--red);display:none}
+body.recording #recState{color:var(--red-ink)}
+body.recording #recState .dot{display:inline-block;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+#bars{display:flex;align-items:flex-end;gap:4px;height:56px}
+#bars span{width:5px;border-radius:3px;background:var(--line);height:4px;transition:height .08s}
+body.recording #bars span{background:var(--red)}
+#recBtn{width:168px;height:168px;border-radius:84px;border:10px solid color-mix(in srgb,var(--red) 25%,transparent);background:var(--red);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 40px color-mix(in srgb,var(--red) 35%,transparent)}
+#recBtn i{display:block;width:56px;height:56px;border-radius:28px;background:#fff;transition:border-radius .15s,width .15s,height .15s}
+body.recording #recBtn i{width:52px;height:52px;border-radius:10px}
+.quota .bar{height:6px;border-radius:3px;background:var(--ring);margin:8px 0}
+.quota .bar i{display:block;height:6px;border-radius:3px;background:var(--green);width:0}
+</style>
+<section class="view" id="v-record" aria-label="Ghi âm">
+  <header class="top">
+    <h1>Shadowing</h1>
+    <div class="row">
+      <button class="pill" id="accentPill" aria-label="Đổi giọng chuẩn">US</button>
+      <button class="icon-btn" data-open="settings" aria-label="Cài đặt">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="rec-center">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div id="timer">00:00</div>
+      <div id="recState"><span class="dot"></span><span id="recStateText">Bấm nút đỏ để ghi · tối đa 30 giây</span></div>
+    </div>
+    <div id="bars" aria-hidden="true"></div>
+    <button id="recBtn" aria-label="Bắt đầu ghi âm"><i></i></button>
+    <div class="note" style="text-align:center;font-size:15px" id="recHint">Trên laptop có thể nhấn phím <b>Space</b></div>
+  </div>
+  <div class="box quota" id="quotaBox">
+    <div class="row" style="justify-content:space-between;font-size:14px"><span style="color:var(--mute)">Azure miễn phí tháng này</span><b id="quotaText">–</b></div>
+    <div class="bar"><i id="quotaBar"></i></div>
+    <div class="note" id="quotaNote">App tự khoá chấm điểm khi đã dùng 4 giờ 30 phút, để không bao giờ vượt hạn mức miễn phí 5 giờ.</div>
+  </div>
+</section>
+
+<!-- ============ PLAYBACK ============ -->
+<style>
+.wave-card{background:var(--soft);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+#wave{width:100%;height:84px;display:block;touch-action:none;cursor:pointer}
+.scrub{position:relative;height:32px;display:flex;align-items:center}
+#scrub{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;margin:0}
+#scrub::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--ink) var(--p,0%),var(--line) var(--p,0%))}
+#scrub::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+#scrub::-moz-range-progress{height:6px;border-radius:3px;background:var(--ink)}
+#scrub::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:14px;background:var(--card);border:3px solid var(--ink);margin-top:-11px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+#scrub::-moz-range-thumb{width:22px;height:22px;border-radius:14px;background:var(--card);border:3px solid var(--ink)}
+.times{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.times b{color:var(--ink)}
+#abInfo{color:var(--blue-ink);font-weight:600}
+.transport{display:flex;align-items:center;justify-content:center;gap:24px}
+.transport .skip{width:60px;height:60px;border-radius:30px;border:0;background:var(--soft);font-size:15px;font-weight:700}
+#playBtn{width:84px;height:84px;border-radius:42px;border:0;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center}
+.seg{display:grid;gap:6px}
+.seg5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.seg3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg button{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg .ab{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-ink)}
+.seg .ab[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.foot2{display:flex;gap:10px}
+.foot2 .btn.ghost{flex:1}
+.foot2 .btn.primary{flex:2}
+</style>
+<section class="view" id="v-play" aria-label="Nghe lại">
+  <header class="top">
+    <h2>Bản ghi vừa xong</h2>
+    <span class="note" id="playDur" style="font-size:15px">0:00</span>
+  </header>
+  <div class="wave-card">
+    <canvas id="wave" aria-label="Sóng âm, chạm để tua"></canvas>
+    <div class="scrub"><input type="range" id="scrub" min="0" max="1000" value="0" step="1" aria-label="Kéo để tua"></div>
+    <div class="times"><b id="tCur">0:00</b><span id="abInfo"></span><span id="tDur">0:00</span></div>
+    <div class="note" style="text-align:center;font-size:12px">Kéo núm tròn hoặc chạm vào sóng âm để tua tới đoạn muốn nghe</div>
+  </div>
+  <div class="transport">
+    <button class="skip" id="back5" aria-label="Lùi 5 giây">−5s</button>
+    <button id="playBtn" aria-label="Phát"><svg id="icoPlay" aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg id="icoPause" class="hidden" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+    <button class="skip" id="fwd5" aria-label="Tới 5 giây">+5s</button>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div class="label">Tốc độ</div>
+    <div class="seg seg5" id="speeds"></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div class="label">Lặp đoạn A–B</div>
+    <div class="seg seg3">
+      <button class="ab" id="setA">Đặt A</button>
+      <button class="ab" id="setB">Đặt B</button>
+      <button id="clearAB">Xoá lặp</button>
+    </div>
+  </div>
+  <div style="flex:1"></div>
+  <div class="foot2 narrow-only">
+    <button class="btn ghost" id="reRec"><span style="display:inline-block;width:12px;height:12px;border-radius:6px;background:var(--red);margin-right:8px"></span>Ghi lại</button>
+    <button class="btn primary" id="toEdit">Đánh giá</button>
+  </div>
+  <div class="note narrow-only" style="text-align:center;margin-top:-8px">Ghi lại sẽ xoá bản này · Laptop: Space phát/dừng · ← → tua 5 giây · A, B đặt điểm lặp</div>
+</section>
+
+<!-- ============ EDIT ============ -->
+<style>
+#refText{width:100%;border:2px solid var(--blue);border-radius:14px;padding:14px 16px;font-size:17px;line-height:1.5;background:var(--card);resize:vertical;min-height:120px}
+#refText:disabled{border-color:var(--line);color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.chip{background:var(--blue-soft);color:var(--blue-ink);border-radius:8px;padding:3px 8px}
+.chip s{color:var(--mute)}
+.small-btn{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:13px}
+</style>
+<section class="view" id="v-edit" aria-label="Sửa câu rồi chấm">
+  <header class="top" style="justify-content:flex-start">
+    <button class="icon-btn narrow-only" data-go="play" aria-label="Quay lại"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <h2>Bạn định nói câu gì?</h2>
+  </header>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <label for="refText" class="label" id="refLabel">App đã tự điền câu nghe được. Bạn chỉ sửa chỗ sai:</label>
+    <textarea id="refText" rows="4" spellcheck="false" autocapitalize="sentences" autocomplete="off"></textarea>
+    <div class="chips" id="diffChips"></div>
+  </div>
+  <div class="box" id="editInfo" style="background:var(--green-soft);color:var(--green-ink);font-size:14px;line-height:1.45">
+    <b>Không sửa gì:</b> kết quả có ngay vì app đã chấm sẵn trong lúc bạn ghi.<br><b>Có sửa:</b> chấm lại theo câu mới, khoảng 1–2 giây. Chấm lại bao nhiêu lần cũng được.
+  </div>
+  <div style="flex:1"></div>
+  <button class="btn primary" id="scoreBtn">Chấm điểm</button>
+  <div class="note wide-only" style="text-align:center">Ctrl/⌘ + Enter để chấm điểm</div>
+</section>
+</div>
+
+<!-- ============ RESULT ============ -->
+<style>
+.ring{width:88px;height:88px;border-radius:44px;background:conic-gradient(var(--blue) 0 var(--p),var(--ring) var(--p) 100%);display:flex;align-items:center;justify-content:center;flex:none}
+.ring>div{width:70px;height:70px;border-radius:35px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:28px;line-height:1}
+.ring span{font-size:11px;color:var(--mute)}
+.words{display:flex;flex-wrap:wrap;gap:6px 3px;align-items:center}
+.w{border:0;border-bottom:2px solid transparent;border-radius:6px;padding:4px 6px;font-size:18px;font-weight:600;min-height:36px}
+.w.g{background:var(--w-g-bg);color:var(--green-ink)}
+.w.y{background:var(--w-y-bg);color:var(--yel-ink);border-bottom-color:var(--yel)}
+.w.r{background:var(--w-r-bg);color:var(--red-ink);border-bottom:3px solid var(--red)}
+.w.om{text-decoration:line-through}
+.lk{color:var(--blue);font-size:17px;font-weight:700;margin:0 -2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}
+.top3{background:#12141a;color:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+:root[data-theme=dark] .top3{background:#232a38}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]) .top3{background:#232a38}}
+.top3 h3{margin:0;font-size:16px}
+.top3 .it{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45}
+.num{width:22px;height:22px;border-radius:11px;background:var(--red);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.crit{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;background:var(--card)}
+.crit h3{margin:0;font-size:16px}
+.tag{font-size:11px;border-radius:6px;padding:2px 6px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.tag.ai{background:var(--purple-soft);color:var(--purple-ink)}
+.meter{height:6px;border-radius:3px;background:var(--ring)}
+.meter i{display:block;height:6px;border-radius:3px}
+.good-h{font-size:13px;font-weight:700;color:var(--green-ink)}
+.fix-h{font-size:13px;font-weight:700;color:var(--red-ink)}
+.good{background:var(--green-soft);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.45}
+.fix{background:var(--red-soft);border-radius:12px;padding:11px;display:flex;flex-direction:column;gap:6px}
+.fix .wh{font-size:15px;font-weight:700}
+.fix .sd{font-size:14px;line-height:1.45}
+.fix .how{font-size:14px;line-height:1.5}
+.fix .acts{display:flex;gap:8px;flex-wrap:wrap}
+.fix .acts button{height:40px;padding:0 12px;border-radius:10px;background:var(--card);font-size:13px;font-weight:600}
+.b-you{border:1px solid color-mix(in srgb,var(--red) 40%,transparent);color:var(--red-ink)}
+.b-model{border:1px solid color-mix(in srgb,var(--green) 40%,transparent);color:var(--green-ink)}
+.ai-card{border:2px solid var(--blue);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+#aiText{font-size:15px;line-height:1.6;white-space:pre-wrap}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;color:var(--mute);padding:40px 10px}
+</style>
+<section class="view" id="v-result" aria-label="Kết quả">
+  <header class="top">
+    <div class="row"><button class="icon-btn narrow-only" data-go="edit" aria-label="Quay lại sửa câu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><h2>Kết quả</h2></div>
+    <button class="pill" id="playAll">▶ Nghe lại cả câu</button>
+  </header>
+  <div id="resEmpty" class="empty">
+    <svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    <div style="font-size:17px;font-weight:600;color:var(--ink)">Chưa có kết quả</div>
+    <div>Ghi âm, bấm <b>Chấm điểm</b>, kết quả sẽ hiện ở đây.</div>
+    <button class="pill" id="demoBtn">Xem thử kết quả mẫu</button>
+  </div>
+  <div id="resBody" class="hidden" style="display:flex;flex-direction:column;gap:18px"></div>
+</section>
+</div>
+
+<!-- ============ WORD SHEET ============ -->
+<style>
+#sheetWrap{position:fixed;inset:0;z-index:40;background:rgba(10,12,18,.55);display:flex;align-items:flex-end;justify-content:center}
+#sheet{background:var(--bg);width:min(560px,100%);max-height:88dvh;overflow:auto;border-radius:22px 22px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+@media (min-width:1000px){#sheetWrap{align-items:center}#sheet{border-radius:22px}}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);align-self:center}
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+.ph{border-radius:12px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.ph .s{font-size:22px;font-weight:600}
+.ph .v{font-size:14px;font-weight:700}
+.ph .n{font-size:12px;line-height:1.3}
+.ph.g{background:var(--w-g-bg);color:var(--green-ink)}.ph.y{background:var(--w-y-bg);color:var(--yel-ink)}.ph.r{background:var(--w-r-bg);color:var(--red-ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.two>div{border-radius:14px;padding:12px 14px}
+</style>
+<div id="sheetWrap" class="hidden" role="dialog" aria-modal="true" aria-labelledby="sheetWord">
+  <div id="sheet"></div>
+</div>
+
+<!-- ============ SETTINGS ============ -->
+<style>
+#settings{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto}
+#settings .inner{max-width:560px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:22px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field h3{margin:0;font-size:16px}
+.inp{height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;background:var(--card);width:100%}
+.ok{font-size:13px;font-weight:600;color:var(--green-ink)}
+.bad{font-size:13px;font-weight:600;color:var(--red-ink)}
+.segbox{display:grid;gap:6px;background:var(--soft);padding:4px;border-radius:12px}
+.segbox button{height:44px;border-radius:9px;border:0;background:transparent;color:var(--mute);font-weight:600}
+.segbox button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+details{background:var(--soft);border-radius:12px;padding:12px 14px}
+details summary{cursor:pointer;font-weight:600;font-size:15px}
+details ol{margin:10px 0 0;padding-left:20px;font-size:14px;line-height:1.55}
+details li{margin-bottom:6px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px}
+.switch input{width:22px;height:22px}
+</style>
+<div id="settings" class="hidden" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="inner">
+    <header class="top" style="justify-content:flex-start">
+      <button class="icon-btn" data-close="settings" aria-label="Đóng cài đặt"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <h2 id="setTitle">Cài đặt</h2>
+    </header>
+
+    <div class="field">
+      <h3>Azure Speech (gói F0 miễn phí) · chấm điểm</h3>
+      <label class="label" for="azKey">API key</label>
+      <div class="row">
+        <input class="inp" id="azKey" type="password" autocomplete="off" spellcheck="false" placeholder="Dán KEY 1 vào đây">
+        <button class="icon-btn" id="azShow" aria-label="Hiện hoặc ẩn key" style="border-radius:12px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
+      <label class="label" for="azRegion">Vùng (Region): phải trùng vùng lúc tạo resource</label>
+      <select class="inp" id="azRegion"></select>
+      <div class="row"><button class="pill" id="azTest">Kiểm tra key</button><span id="azStatus" class="note"></span></div>
+      <details>
+        <summary>Cách lấy key Azure miễn phí (khoảng 10 phút)</summary>
+        <ol>
+          <li>Vào <a href="https://portal.azure.com" target="_blank" rel="noopener">portal.azure.com</a>, đăng nhập hoặc tạo tài khoản Microsoft. Azure có thể hỏi thẻ để xác minh danh tính: gói F0 không trừ tiền.</li>
+          <li>Ô tìm kiếm trên cùng gõ <b>Speech services</b> → chọn <b>Speech services</b> → bấm <b>+ Create</b>.</li>
+          <li>Resource group: <b>Create new</b>, đặt tên bất kỳ (vd: shadowing). Region: <b>Southeast Asia</b>. Name: tên bất kỳ.</li>
+          <li><b>Pricing tier: chọn "Free F0"</b>. Tuyệt đối không chọn S0.</li>
+          <li>Bấm <b>Review + create</b> → <b>Create</b>, đợi khoảng 1 phút → <b>Go to resource</b>.</li>
+          <li>Menu trái chọn <b>Keys and Endpoint</b> → copy <b>KEY 1</b> dán vào ô trên. Region ghi ở đó (vd: southeastasia).</li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="field">
+      <h3>Giọng chuẩn</h3>
+      <div class="segbox" style="grid-template-columns:repeat(2,minmax(0,1fr))" id="accentSeg">
+        <button data-v="en-US">US</button><button data-v="en-GB">UK</button>
+      </div>
+      <div class="note">Azure chỉ chấm ngữ điệu (prosody) cho giọng US. Chọn UK thì phần ngữ điệu chỉ còn nhận xét nhịp ước lượng.</div>
+    </div>
+
+    <div class="field">
+      <h3>Giao diện</h3>
+      <div class="segbox" style="grid-template-columns:repeat(3,minmax(0,1fr))" id="themeSeg">
+        <button data-v="light">Sáng</button><button data-v="dark">Tối</button><button data-v="auto">Theo máy</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <h3>Google Gemini (miễn phí) · nhận xét sâu, trọng âm</h3>
+      <label class="label" for="gemKey">API key</label>
+      <div class="row">
+        <input class="inp" id="gemKey" type="password" autocomplete="off" spellcheck="false" placeholder="Dán key bắt đầu bằng AIza…">
+        <button class="pill" id="gemTest" style="height:48px;border-radius:12px">Kiểm tra</button>
+      </div>
+      <label class="label" for="gemModel">Model</label>
+      <select class="inp" id="gemModel"><option value="">Bấm Kiểm tra để tải danh sách</option></select>
+      <span id="gemStatus" class="note"></span>
+      <div class="note">App chỉ gửi điểm số và câu chữ cho Google, không gửi giọng nói. Ở gói miễn phí, Google có thể dùng dữ liệu này để cải thiện sản phẩm. Không liên kết thẻ hay tài khoản thanh toán thì không thể bị tính tiền.</div>
+      <details>
+        <summary>Cách lấy key Gemini miễn phí (2 phút)</summary>
+        <ol>
+          <li>Vào <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, đăng nhập Google.</li>
+          <li>Bấm <b>Create API key</b> (chọn hoặc tạo project mặc định).</li>
+          <li>Copy key (bắt đầu bằng AIza…) dán vào ô trên, bấm <b>Kiểm tra</b>. App tự chọn model miễn phí phù hợp.</li>
+          <li>Không bấm "Set up billing". Không có billing thì không thể bị tính tiền.</li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="field">
+      <h3>Tốc độ</h3>
+      <label class="switch"><span>Chấm sẵn trong lúc ghi (kết quả có ngay khi dừng)</span><input type="checkbox" id="streamToggle"></label>
+      <div class="note">Bật: mỗi bản ghi đều tính vào hạn mức Azure, kể cả khi không bấm Đánh giá. Tắt: chỉ tính khi chấm, nhưng chờ thêm 1–2 giây.</div>
+      <label class="switch"><span>Tự ước lượng trọng âm bằng AI sau khi chấm</span><input type="checkbox" id="aiAutoToggle"></label>
+    </div>
+
+    <div class="field">
+      <h3>Hạn mức miễn phí Azure</h3>
+      <div class="box quota">
+        <div class="row" style="justify-content:space-between;font-size:15px"><b>Đã dùng tháng này</b><span id="quotaText2">–</span></div>
+        <div class="bar"><i id="quotaBar2"></i></div>
+        <div class="note">Tự khoá chấm điểm khi đã dùng 4 giờ 30 phút. Số này đếm trên từng máy: dùng cả laptop và iPhone thì cộng hai máy lại.</div>
+      </div>
+      <button class="small-btn" id="quotaReset" style="align-self:flex-start">Đặt lại bộ đếm (chỉ khi chắc chắn)</button>
+    </div>
+
+    <div class="note" style="text-align:center">Bản ghi chỉ nằm trong bộ nhớ tạm và chỉ gửi tới Azure để chấm. Không tài khoản, không đồng bộ. Key lưu trên trình duyệt của máy này.</div>
+  </div>
+</div>
+
+<!-- wide layout -->
+<style>
+.wide-only{display:none}
+@media (min-width:1000px){
+  body{background:var(--soft)}
+  .app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:24px 40px 40px;max-width:1480px;margin:0 auto;align-items:start}
+  .cols{display:flex;flex-direction:column;gap:24px}
+  .view{display:flex!important;min-height:0;max-width:none;margin:0;background:var(--card);border-radius:20px;padding:24px 28px}
+  #v-record{background:var(--card)}
+  body:not(.has-rec) #v-play,body:not(.has-rec) #v-edit{display:none!important}
+  #v-result{position:sticky;top:24px;max-height:calc(100dvh - 48px);overflow:auto}
+  .rec-center{flex-direction:row;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:28px;padding:0}
+  .rec-center>div:first-child{align-items:flex-start!important;order:2}
+  #bars{order:3;flex:1;justify-content:flex-end;overflow:hidden}
+  #recBtn{order:1;flex:none}
+  #recBtn{width:120px;height:120px;border-width:8px}
+  #recBtn i{width:40px;height:40px;border-radius:20px}
+  body.recording #recBtn i{width:38px;height:38px;border-radius:8px}
+  #timer{font-size:40px}
+  #bars{height:40px}
+  .rec-center .note{display:none}
+  .narrow-only{display:none!important}
+  .wide-only{display:block}
+  body.has-rec #quotaBox{display:none}
+}
+</style>
+
+<script src="speech-sdk-1.53.0.min.js" defer id="sdkScript"></script>
+<script>
+{
+'use strict';
+/* ---------------- helpers ---------------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = (t) => { t = Math.max(0, t || 0); const m = Math.floor(t / 60), s = Math.floor(t % 60); return m + ':' + String(s).padStart(2, '0'); };
+const fmt2 = (t) => { t = Math.max(0, Math.floor(t || 0)); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+const hm = (sec) => { const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60); return h + ' giờ ' + String(m).padStart(2, '0') + ' phút'; };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const isWide = () => matchMedia('(min-width:1000px)').matches;
+const TICKS = 1e7; // Azure offsets are in 100ns
+const MAX_SEC = 30, MIN_SEC = 1;
+const QUOTA_LOCK = 4.5 * 3600, QUOTA_FULL = 5 * 3600;
+
+/* ---------------- settings ---------------- */
+const DEF = { azKey: '', azRegion: 'southeastasia', accent: 'en-US', theme: 'auto', gemKey: '', gemModel: '', stream: true, aiAuto: true };
+const S = Object.assign({}, DEF, store.get('shadow.settings', {}));
+const saveS = () => store.set('shadow.settings', S);
+function applyTheme() {
+  const r = document.documentElement;
+  if (S.theme === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', S.theme);
+  const dark = S.theme === 'dark' || (S.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  $('meta[name=theme-color]').setAttribute('content', dark ? '#0f1218' : '#ffffff');
+}
+applyTheme();
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
+
+/* ---------------- usage / quota ---------------- */
+function monthKey() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+function usage() { const u = store.get('shadow.usage', null); return u && u.month === monthKey() ? u : { month: monthKey(), sec: 0 }; }
+function addUsage(sec) { const u = usage(); u.sec += sec; store.set('shadow.usage', u); renderQuota(); }
+function quotaLeft() { return QUOTA_LOCK - usage().sec; }
+function renderQuota() {
+  const used = usage().sec, pct = Math.min(100, (used / QUOTA_FULL) * 100);
+  const left = Math.max(0, QUOTA_LOCK - used);
+  $('#quotaText').textContent = left > 0 ? 'còn ' + hm(left) : 'đã khoá';
+  $('#quotaText2').textContent = Math.floor(used / 3600) + ':' + String(Math.floor((used % 3600) / 60)).padStart(2, '0') + ' / 5:00 giờ';
+  for (const id of ['#quotaBar', '#quotaBar2']) { const b = $(id); b.style.width = pct + '%'; b.style.background = used >= QUOTA_LOCK ? 'var(--red)' : used > 3.5 * 3600 ? 'var(--yel)' : 'var(--green)'; }
+}
+
+/* ---------------- alert ---------------- */
+let alertTimer;
+function say(msg, opt = {}) {
+  const a = $('#alert');
+  a.classList.toggle('info', !!opt.info);
+  $('.msg', a).textContent = msg;
+  const act = $('.act', a);
+  if (opt.action) { act.textContent = opt.action; act.onclick = () => { hideAlert(); opt.onAction(); }; act.classList.remove('hidden'); }
+  else act.classList.add('hidden');
+  a.classList.remove('hidden');
+  clearTimeout(alertTimer);
+  if (opt.info) alertTimer = setTimeout(hideAlert, 3500);
+}
+function hideAlert() { $('#alert').classList.add('hidden'); }
+$('#alert .x').onclick = hideAlert;
+const openSettingsAct = { action: 'Mở Cài đặt', onAction: () => openSettings() };
+
+/* ---------------- view ---------------- */
+function go(v) {
+  document.body.dataset.view = v;
+  if (!isWide()) window.scrollTo(0, 0);
+  if (v === 'play') drawWave();
+  if (v === 'edit') enterEdit();
+}
+$$('[data-go]').forEach((b) => b.onclick = () => go(b.dataset.go));
+
+/* ---------------- state ---------------- */
+const R = {
+  recording: false, ctx: null, stream: null, node: null, src: null, sink: null,
+  chunks: [], rate: 48000, n: 0, down: null, pcm16: [], n16: 0,
+  t0: 0, timer: null, levels: [],
+  audio: null, url: null, dur: 0, peaks: null, f32: null,
+  ab: { a: null, b: null }, stopAt: null, speed: 1,
+  az: null,           // streaming session
+  recog: null,        // {status, text, segs, err, promise}
+  result: null, lastRef: '', recId: 0
+};
+
+/* ---------------- recording ---------------- */
+const NBARS = 28;
+$('#bars').innerHTML = Array.from({ length: NBARS }, () => '<span></span>').join('');
+const barEls = $$('#bars span');
+
+class Down16 {
+  constructor(rate) { this.r = rate / 16000; this.pos = 0; this.carry = new Float32Array(0); }
+  push(f) {
+    let buf = f;
+    if (this.carry.length) { buf = new Float32Array(this.carry.length + f.length); buf.set(this.carry); buf.set(f, this.carry.length); }
+    const out = new Int16Array(Math.floor((buf.length - this.pos) / this.r) + 1);
+    let pos = this.pos, k = 0;
+    while (pos + this.r <= buf.length) {
+      const s = Math.floor(pos); let e = Math.floor(pos + this.r); if (e <= s) e = s + 1;
+      let sum = 0; for (let i = s; i < e; i++) sum += buf[i];
+      let v = sum / (e - s); v = v < -1 ? -1 : v > 1 ? 1 : v;
+      out[k++] = v < 0 ? v * 0x8000 : v * 0x7fff;
+      pos += this.r;
+    }
+    const keep = Math.floor(pos); this.carry = buf.slice(keep); this.pos = pos - keep;
+    return out.subarray(0, k);
+  }
+}
+
+const WORKLET = `class C extends AudioWorkletProcessor{process(i){const c=i[0]&&i[0][0];if(c)this.port.postMessage(c.slice(0));return true}}registerProcessor('cap',C);`;
+
+async function startRec() {
+  if (R.recording) return;
+  hideAlert();
+  if (!window.isSecureContext) return say('Trình duyệt chỉ cho dùng micro khi mở app qua https:// (vd: link GitHub Pages). Hãy mở app bằng link https.');
+  if (!navigator.mediaDevices?.getUserMedia) return say('Trình duyệt này không hỗ trợ ghi âm. Trên iPhone hãy dùng Safari, trên laptop dùng Chrome, Edge hoặc Safari bản mới.');
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const resumed = ctx.resume().catch(() => {});
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+  } catch (e) {
+    ctx.close().catch(() => {});
+    if (e.name === 'NotAllowedError' || e.name === 'SecurityError') return say('Chưa cấp quyền micro. iPhone: Cài đặt › Safari › Micro › Cho phép (hoặc bấm "aA" trên thanh địa chỉ › Cài đặt trang web › Micro). Laptop: bấm biểu tượng ổ khoá cạnh địa chỉ web › cho phép Micro, rồi thử lại.');
+    if (e.name === 'NotFoundError' || e.name === 'OverconstrainedError') return say('Không tìm thấy micro. Kiểm tra micro hoặc tai nghe đã cắm chưa.');
+    if (e.name === 'NotReadableError') return say('Micro đang bị ứng dụng khác dùng (Zoom, Meet, cuộc gọi…). Tắt ứng dụng đó rồi thử lại.');
+    return say('Không mở được micro: ' + e.message);
+  }
+  stopPlayback();
+  await resumed;
+  Object.assign(R, { recording: true, ctx, stream, chunks: [], rate: ctx.sampleRate, n: 0, down: new Down16(ctx.sampleRate), pcm16: [], n16: 0, levels: [], result: null, recog: null, recId: R.recId + 1 });
+  clearRecording();
+  R.src = ctx.createMediaStreamSource(stream);
+  R.sink = ctx.createGain(); R.sink.gain.value = 0; R.sink.connect(ctx.destination);
+  let ok = false;
+  if (ctx.audioWorklet && window.AudioWorkletNode) {
+    try {
+      const url = URL.createObjectURL(new Blob([WORKLET], { type: 'application/javascript' }));
+      await ctx.audioWorklet.addModule(url); URL.revokeObjectURL(url);
+      R.node = new AudioWorkletNode(ctx, 'cap');
+      R.node.port.onmessage = (e) => onChunk(e.data);
+      ok = true;
+    } catch (e) { ok = false; }
+  }
+  if (!ok) {
+    R.node = ctx.createScriptProcessor(4096, 1, 1);
+    R.node.onaudioprocess = (e) => onChunk(new Float32Array(e.inputBuffer.getChannelData(0)));
+  }
+  R.src.connect(R.node); R.node.connect(R.sink);
+  R.t0 = performance.now();
+  document.body.classList.add('recording');
+  $('#recBtn').setAttribute('aria-label', 'Dừng ghi âm');
+  $('#recStateText').textContent = 'Đang ghi · tối đa 30 giây';
+  $('#recHint').innerHTML = 'Bấm để dừng · trên laptop dùng phím <b>Space</b>';
+  if (isWide()) document.body.classList.remove('has-rec');
+  R.timer = setInterval(tick, 100);
+  startStream(R.recId);
+}
+
+function onChunk(f) {
+  if (!R.recording) return;
+  R.chunks.push(f); R.n += f.length;
+  const p = R.down.push(f);
+  if (p.length) { R.pcm16.push(p); R.n16 += p.length; if (R.az && R.az.id === R.recId) R.az.feed(p); }
+  let s = 0; for (let i = 0; i < f.length; i++) s += f[i] * f[i];
+  R.levels.push(Math.sqrt(s / f.length));
+  if (R.n / R.rate >= MAX_SEC) stopRec();
+}
+
+function tick() {
+  const t = R.n / R.rate;
+  $('#timer').textContent = fmt2(t);
+  const lv = R.levels.slice(-NBARS);
+  barEls.forEach((b, i) => { const v = lv[lv.length - NBARS + i] ?? 0; b.style.height = Math.max(4, Math.min(56, v * 380)) + 'px'; });
+}
+
+async function stopRec() {
+  if (!R.recording) return;
+  R.recording = false;
+  clearInterval(R.timer);
+  try { R.src.disconnect(); R.node.disconnect(); } catch (e) {}
+  R.stream.getTracks().forEach((t) => t.stop());
+  try { await R.ctx.close(); } catch (e) {}
+  document.body.classList.remove('recording');
+  $('#recBtn').setAttribute('aria-label', 'Bắt đầu ghi âm');
+  $('#recStateText').textContent = 'Bấm nút đỏ để ghi · tối đa 30 giây';
+  $('#recHint').innerHTML = 'Trên laptop có thể nhấn phím <b>Space</b>';
+  barEls.forEach((b) => b.style.height = '4px');
+  const dur = R.n / R.rate;
+  if (dur < MIN_SEC) {
+    R.az?.abort(); R.az = null;
+    $('#timer').textContent = '00:00';
+    return say('Bản ghi quá ngắn (dưới 1 giây). Bấm nút đỏ, nói hết câu rồi mới bấm dừng.');
+  }
+  const f32 = new Float32Array(R.n); let o = 0; for (const c of R.chunks) { f32.set(c, o); o += c.length; }
+  R.f32 = f32; R.chunks = []; R.dur = dur;
+  buildAudio();
+  document.body.classList.add('has-rec');
+  R.recog = { status: 'running', text: '', segs: null, err: null };
+  R.recog.promise = finishRecognition(R.recId);
+  go('play');
+  if (isWide()) enterEdit();
+}
+
+$('#recBtn').onclick = () => R.recording ? stopRec() : startRec();
+$('#reRec').onclick = () => { go('record'); startRec(); };
+
+function clearRecording() {
+  stopPlayback();
+  if (R.url) URL.revokeObjectURL(R.url);
+  R.url = null; R.audio = null; R.f32 = null; R.peaks = null; R.dur = 0; R.ab = { a: null, b: null };
+  document.body.classList.remove('has-rec');
+  renderAB();
+}
+
+/* ---------------- wav + playback ---------------- */
+function wavBlob(i16, rate) {
+  const buf = new ArrayBuffer(44 + i16.length * 2), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + i16.length * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true);
+  v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, i16.length * 2, true);
+  new Int16Array(buf, 44).set(i16);
+  return new Blob([buf], { type: 'audio/wav' });
+}
+function f32to16(f) { const o = new Int16Array(f.length); for (let i = 0; i < f.length; i++) { const v = Math.max(-1, Math.min(1, f[i])); o[i] = v < 0 ? v * 0x8000 : v * 0x7fff; } return o; }
+function merged16() { const o = new Int16Array(R.n16); let k = 0; for (const c of R.pcm16) { o.set(c, k); k += c.length; } return o; }
+
+function buildAudio() {
+  // normalise loudness a little for playback
+  let peak = 0; for (let i = 0; i < R.f32.length; i++) { const a = Math.abs(R.f32[i]); if (a > peak) peak = a; }
+  const g = peak > 0.01 ? Math.min(4, 0.9 / peak) : 1;
+  const f = g === 1 ? R.f32 : R.f32.map((x) => x * g);
+  R.url = URL.createObjectURL(wavBlob(f32to16(f), R.rate));
+  const a = new Audio(); a.preload = 'auto'; a.src = R.url;
+  a.preservesPitch = true; a.webkitPreservesPitch = true; a.playbackRate = R.speed;
+  a.onplay = () => { setPlayIcon(true); loop(); };
+  a.onpause = () => setPlayIcon(false);
+  a.onended = () => { setPlayIcon(false); R.stopAt = null; updateTime(); };
+  R.audio = a;
+  // peaks
+  const N = 160, step = Math.max(1, Math.floor(R.f32.length / N)), pk = new Float32Array(N);
+  for (let i = 0; i < N; i++) { let m = 0; const s = i * step, e = Math.min(R.f32.length, s + step); for (let j = s; j < e; j++) { const a2 = Math.abs(R.f32[j]); if (a2 > m) m = a2; } pk[i] = m; }
+  const mx = Math.max(...pk, 0.01); R.peaks = pk.map((x) => x / mx);
+  $('#playDur').textContent = fmt(R.dur); $('#tDur').textContent = fmt(R.dur);
+  updateTime(); drawWave();
+}
+function cur() { return R.audio ? R.audio.currentTime : 0; }
+function setPlayIcon(p) { $('#icoPlay').classList.toggle('hidden', p); $('#icoPause').classList.toggle('hidden', !p); $('#playBtn').setAttribute('aria-label', p ? 'Tạm dừng' : 'Phát'); }
+function playPause() { if (!R.audio) return; if (R.audio.paused) { R.stopAt = null; if (R.ab.a != null && R.ab.b != null && (cur() < R.ab.a || cur() >= R.ab.b)) R.audio.currentTime = R.ab.a; R.audio.play().catch(() => {}); } else R.audio.pause(); }
+function stopPlayback() { if (R.audio && !R.audio.paused) R.audio.pause(); }
+function seek(t) { if (!R.audio) return; R.audio.currentTime = Math.max(0, Math.min(R.dur - 0.01, t)); updateTime(); }
+function playRange(s, e) {
+  if (!R.audio) return;
+  R.audio.currentTime = Math.max(0, s); R.stopAt = Math.min(R.dur, e);
+  R.audio.play().catch(() => {});
+}
+function loop() {
+  if (!R.audio || R.audio.paused) { updateTime(); return; }
+  const t = cur();
+  if (R.stopAt != null && t >= R.stopAt) { R.audio.pause(); R.stopAt = null; }
+  else if (R.stopAt == null && R.ab.a != null && R.ab.b != null && t >= R.ab.b) R.audio.currentTime = R.ab.a;
+  updateTime();
+  requestAnimationFrame(loop);
+}
+let dragging = false;
+function updateTime() {
+  const t = cur(), p = R.dur ? (t / R.dur) * 100 : 0;
+  $('#tCur').textContent = fmt(t);
+  const sc = $('#scrub');
+  if (!dragging) sc.value = Math.round((t / (R.dur || 1)) * 1000);
+  sc.style.setProperty('--p', p + '%');
+  sc.setAttribute('aria-valuetext', fmt(t));
+  drawWave();
+}
+$('#playBtn').onclick = playPause;
+$('#back5').onclick = () => seek(cur() - 5);
+$('#fwd5').onclick = () => seek(cur() + 5);
+$('#scrub').addEventListener('input', (e) => { dragging = true; seek((e.target.value / 1000) * R.dur); dragging = false; });
+$('#playAll').onclick = () => { if (R.audio) { R.audio.currentTime = 0; R.stopAt = null; R.audio.play().catch(() => {}); } };
+
+const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5];
+$('#speeds').innerHTML = SPEEDS.map((s) => `<button data-s="${s}" aria-pressed="${s === 1}">${s}x</button>`).join('');
+$$('#speeds button').forEach((b) => b.onclick = () => {
+  R.speed = +b.dataset.s; if (R.audio) R.audio.playbackRate = R.speed;
+  $$('#speeds button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+});
+function renderAB() {
+  const { a, b } = R.ab;
+  $('#setA').setAttribute('aria-pressed', a != null); $('#setB').setAttribute('aria-pressed', b != null);
+  $('#setA').textContent = a != null ? 'A ' + fmt(a) : 'Đặt A';
+  $('#setB').textContent = b != null ? 'B ' + fmt(b) : 'Đặt B';
+  $('#abInfo').textContent = a != null && b != null ? 'Lặp ' + fmt(a) + ' → ' + fmt(b) : a != null ? 'A ' + fmt(a) + ' · đặt B' : '';
+  drawWave();
+}
+function setA() { R.ab.a = cur(); if (R.ab.b != null && R.ab.b <= R.ab.a) R.ab.b = null; renderAB(); }
+function setB() { const t = cur(); if (R.ab.a == null) R.ab.a = 0; if (t <= R.ab.a + 0.2) return say('Điểm B phải nằm sau điểm A. Tua tới sau A rồi bấm Đặt B.', { info: true }); R.ab.b = t; renderAB(); }
+$('#setA').onclick = setA; $('#setB').onclick = setB;
+$('#clearAB').onclick = () => { R.ab = { a: null, b: null }; renderAB(); };
+
+/* waveform */
+const wave = $('#wave');
+function drawWave() {
+  if (!R.peaks || wave.offsetParent === null) return;
+  const dpr = window.devicePixelRatio || 1, W = wave.clientWidth, H = wave.clientHeight;
+  if (wave.width !== Math.round(W * dpr)) { wave.width = Math.round(W * dpr); wave.height = Math.round(H * dpr); }
+  const c = wave.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  const cs = getComputedStyle(document.documentElement);
+  const blue = cs.getPropertyValue('--blue').trim(), mute = cs.getPropertyValue('--line').trim(), ink = cs.getPropertyValue('--ink').trim();
+  const { a, b } = R.ab;
+  if (a != null) {
+    const x1 = (a / R.dur) * W, x2 = b != null ? (b / R.dur) * W : x1 + 2;
+    c.fillStyle = blue + '22'; c.globalAlpha = 1; c.fillRect(x1, 0, x2 - x1, H);
+    c.fillStyle = blue; c.fillRect(x1 - 1, 0, 2, H); if (b != null) c.fillRect(x2 - 1, 0, 2, H);
+  }
+  const n = Math.max(20, Math.floor(W / 5)), bw = W / n, px = (cur() / (R.dur || 1)) * W;
+  for (let i = 0; i < n; i++) {
+    const v = R.peaks[Math.floor((i / n) * R.peaks.length)] || 0, h = Math.max(3, v * (H - 8));
+    c.fillStyle = i * bw < px ? blue : mute;
+    c.beginPath(); c.roundRect ? c.roundRect(i * bw + 1, (H - h) / 2, Math.max(1.5, bw - 2), h, 1.5) : c.rect(i * bw + 1, (H - h) / 2, Math.max(1.5, bw - 2), h); c.fill();
+  }
+  c.fillStyle = ink; c.fillRect(px - 1, 0, 2, H);
+}
+function waveSeek(e) { const r = wave.getBoundingClientRect(); seek(((e.clientX - r.left) / r.width) * R.dur); }
+wave.addEventListener('pointerdown', (e) => { wave.setPointerCapture(e.pointerId); waveSeek(e); });
+wave.addEventListener('pointermove', (e) => { if (wave.hasPointerCapture(e.pointerId)) waveSeek(e); });
+const ro = new ResizeObserver(() => drawWave()); ro.observe(wave);
+
+/* ---------------- Azure Speech ---------------- */
+function sdk() { return window.SpeechSDK; }
+function azReady() { return !!(S.azKey && S.azRegion); }
+function waitSDK(ms = 8000) {
+  return new Promise((res, rej) => {
+    if (sdk()) return res(sdk());
+    const t0 = Date.now(); const iv = setInterval(() => { if (sdk()) { clearInterval(iv); res(sdk()); } else if (Date.now() - t0 > ms) { clearInterval(iv); rej(new Error('sdk')); } }, 100);
+  });
+}
+function azConfig(ref, scripted) {
+  const X = sdk();
+  const cfg = X.SpeechConfig.fromSubscription(S.azKey.trim(), S.azRegion);
+  cfg.speechRecognitionLanguage = S.accent;
+  cfg.outputFormat = X.OutputFormat.Detailed;
+  try { cfg.setProperty(X.PropertyId.Speech_SegmentationSilenceTimeoutMs, '3000'); } catch (e) {}
+  const pa = new X.PronunciationAssessmentConfig(ref || '', X.PronunciationAssessmentGradingSystem.HundredMark, X.PronunciationAssessmentGranularity.Phoneme, !!scripted);
+  pa.phonemeAlphabet = 'IPA';
+  pa.nbestPhonemeCount = 5;
+  if (S.accent === 'en-US') { try { pa.enableProsodyAssessment = true; } catch (e) {} }
+  return { cfg, pa };
+}
+function azSession(ref, scripted) {
+  // returns {feed(int16), close(), abort(), done: Promise<segs>}
+  const X = sdk();
+  const { cfg, pa } = azConfig(ref, scripted);
+  const push = X.AudioInputStream.createPushStream(X.AudioStreamFormat.getWaveFormatPCM(16000, 16, 1));
+  const rec = new X.SpeechRecognizer(cfg, X.AudioConfig.fromStreamInput(push));
+  pa.applyTo(rec);
+  const segs = []; let err = null, closed = false, samples = 0;
+  let resolve; const done = new Promise((r) => resolve = r);
+  rec.recognized = (s, e) => {
+    if (e.result.reason === X.ResultReason.RecognizedSpeech) {
+      try { const j = JSON.parse(e.result.properties.getProperty(X.PropertyId.SpeechServiceResponse_JsonResult)); if (j?.NBest?.[0]) segs.push(j); } catch (x) {}
+    }
+  };
+  rec.canceled = (s, e) => {
+    if (e.reason === X.CancellationReason.Error) err = { code: e.errorCode, details: e.errorDetails || '' };
+    finish();
+  };
+  rec.sessionStopped = () => finish();
+  function finish() { if (closed) return; closed = true; try { rec.stopContinuousRecognitionAsync(() => rec.close(), () => rec.close()); } catch (x) {} resolve({ segs, err, sec: samples / 16000 }); }
+  rec.startContinuousRecognitionAsync(() => {}, (e) => { err = { code: -1, details: String(e) }; finish(); });
+  return {
+    feed(p) { if (closed) return; samples += p.length; push.write(p.slice().buffer); },
+    close() { try { push.close(); } catch (x) {} },
+    abort() { if (!closed) { closed = true; try { rec.close(); } catch (x) {} resolve({ segs: [], err: { code: -2, details: 'aborted' }, sec: samples / 16000 }); } },
+    done
+  };
+}
+function azErrMsg(err) {
+  const X = sdk(); const d = (err.details || '').toLowerCase();
+  if (err.details === 'local-quota') return 'Đã chạm mốc khoá an toàn (4 giờ 30 phút) của hạn mức miễn phí tháng này, app ngừng chấm để không vượt 5 giờ. Tháng sau sẽ tự mở lại.';
+  if (!navigator.onLine || err.details === 'offline') return 'Mất mạng. Kiểm tra Wi-Fi hoặc 4G rồi bấm chấm lại, bản ghi vẫn còn.';
+  if (/quota|exceed/.test(d) || (X && err.code === X.CancellationErrorCode.TooManyRequests)) return 'Azure báo đã chạm hạn mức miễn phí hoặc gửi quá nhanh. Đợi 1 phút rồi thử lại; nếu vẫn lỗi thì hạn mức tháng này đã hết (gói F0 không tính tiền, chỉ dừng chấm tới tháng sau).';
+  if ((X && (err.code === X.CancellationErrorCode.AuthenticationFailure || err.code === X.CancellationErrorCode.Forbidden)) || /401|403|auth/.test(d)) return 'API key Azure sai, hoặc Region không đúng vùng đã tạo resource. Kiểm tra lại trong Cài đặt.';
+  if ((X && err.code === X.CancellationErrorCode.ConnectionFailure) || /1006|websocket|connect/.test(d)) return 'Không kết nối được tới Azure. Kiểm tra mạng, và kiểm tra Region trong Cài đặt có đúng vùng đã tạo resource không (key đúng nhưng sai vùng cũng báo lỗi này).';
+  return 'Azure báo lỗi: ' + (err.details || 'không rõ') + '. Thử lại sau giây lát.';
+}
+
+function startStream(id) {
+  R.az = null;
+  if (!S.stream || !azReady() || !sdk() || !navigator.onLine) return;
+  if (quotaLeft() < MAX_SEC + 5) return;
+  try {
+    const sess = azSession('', false);
+    sess.id = id;
+    // flush audio captured before the session was ready
+    for (const p of R.pcm16) sess.feed(p);
+    R.az = sess;
+  } catch (e) { R.az = null; }
+}
+
+async function finishRecognition(id) {
+  const rg = R.recog;
+  try {
+    let out;
+    if (R.az && R.az.id === id) { R.az.close(); out = await withTimeout(R.az.done, 15000); R.az = null; }
+    else out = null;
+    if (out) addUsage(out.sec);
+    if (!out || (out.err && !out.segs.length)) {
+      // fallback: recognise the stored buffer now (if possible)
+      if (out?.err && out.err.code !== -2) { rg.status = 'error'; rg.err = azErrMsg(out.err); return rg; }
+      if (!azReady()) { rg.status = 'nokey'; return rg; }
+      out = await recognizeBuffer('', false);
+      if (out.err && !out.segs.length) { rg.status = 'error'; rg.err = azErrMsg(out.err); return rg; }
+    }
+    rg.segs = out.segs; rg.text = out.segs.map((s) => s.DisplayText || s.NBest[0].Display || '').join(' ').trim();
+    rg.status = rg.text ? 'done' : 'nomatch';
+  } catch (e) {
+    rg.status = 'error'; rg.err = e.message === 'timeout' ? 'Azure phản hồi quá lâu. Kiểm tra mạng rồi bấm chấm lại.' : (e.message === 'sdk' ? 'Chưa tải được thư viện Azure. Kiểm tra mạng rồi tải lại trang.' : 'Lỗi khi nhận diện: ' + e.message);
+  } finally {
+    if (R.recog === rg && (document.body.dataset.view === 'edit' || isWide())) enterEdit();
+  }
+  return rg;
+}
+function withTimeout(p, ms) { return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]); }
+
+async function recognizeBuffer(ref, scripted) {
+  await waitSDK();
+  if (!navigator.onLine) return { segs: [], err: { code: 0, details: 'offline' }, sec: 0 };
+  if (quotaLeft() < R.dur) return { segs: [], err: { code: 0, details: 'local-quota' }, sec: 0 };
+  const sess = azSession(ref, scripted);
+  const all = merged16();
+  // pad 0.4s silence at the end so the last word is finalised quickly
+  sess.feed(all); sess.feed(new Int16Array(6400)); sess.close();
+  const out = await withTimeout(sess.done, 20000);
+  addUsage(out.sec);
+  return out;
+}
+
+/* ---------------- edit ---------------- */
+function norm(s) { return String(s || '').toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+let editFor = -1;
+function enterEdit() {
+  const rg = R.recog, ta = $('#refText'), lab = $('#refLabel');
+  if (!rg) return;
+  if (rg.status === 'running') {
+    ta.disabled = true; ta.value = '';
+    lab.innerHTML = '<span class="spinner"></span> Đang nghe lại bản ghi…';
+    $('#scoreBtn').disabled = true; $('#diffChips').innerHTML = '';
+    return;
+  }
+  ta.disabled = false; $('#scoreBtn').disabled = false;
+  if (editFor !== R.recId) {
+    editFor = R.recId;
+    if (rg.status === 'done') { ta.value = rg.text; lab.textContent = 'App đã tự điền câu nghe được. Bạn chỉ sửa chỗ sai:'; }
+    else {
+      ta.value = '';
+      if (rg.status === 'nokey') lab.textContent = 'Chưa có API key Azure nên app chưa tự nghe được. Gõ câu bạn định nói, hoặc thêm key trong Cài đặt:';
+      else if (rg.status === 'nomatch') lab.textContent = 'App không nghe rõ lời nói. Gõ câu bạn định nói (hoặc ghi lại, nói to và rõ hơn):';
+      else lab.textContent = 'Chưa tự nghe được câu (xem thông báo lỗi). Gõ câu bạn định nói:';
+      if (rg.status === 'nokey') say('Chưa có API key Azure để chấm điểm.', openSettingsAct);
+      if (rg.status === 'error') say(rg.err, /key|Region/.test(rg.err) ? openSettingsAct : {});
+    }
+  }
+  renderDiff();
+}
+function lcsOps(a, b) {
+  const n = a.length, m = b.length, d = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) d[i][j] = norm(a[i]) === norm(b[j]) ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]);
+  const ops = []; let i = 0, j = 0;
+  while (i < n || j < m) {
+    if (i < n && j < m && norm(a[i]) === norm(b[j])) { ops.push(['=', a[i], b[j]]); i++; j++; }
+    else if (j < m && (i >= n || d[i][j + 1] >= d[i + 1][j])) { ops.push(['+', null, b[j]]); j++; }
+    else { ops.push(['-', a[i], null]); i++; }
+  }
+  const out = []; let cur = null;
+  for (const [t, x, y] of ops) {
+    if (t === '=') { if (cur) out.push(cur); cur = null; continue; }
+    cur = cur || { from: [], to: [] };
+    if (x) cur.from.push(x); if (y) cur.to.push(y);
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+function renderDiff() {
+  const rg = R.recog, box = $('#diffChips');
+  if (!rg || rg.status !== 'done') { box.innerHTML = ''; return; }
+  const ch = lcsOps(rg.text.split(/\s+/).filter(Boolean), $('#refText').value.split(/\s+/).filter(Boolean)).filter((c) => norm(c.from.join(' ')) !== norm(c.to.join(' ')));
+  const unchanged = norm(rg.text) === norm($('#refText').value);
+  $('#editInfo').style.opacity = unchanged ? 1 : 0.85;
+  if (unchanged) { box.innerHTML = '<span class="note">Chưa sửa gì · kết quả có ngay</span>'; return; }
+  box.innerHTML = '<span class="note">Đã sửa:</span>' + ch.slice(0, 8).map((c) => `<span class="chip">${c.from.length ? `<s>${esc(c.from.join(' '))}</s> ` : ''}→ ${c.to.length ? esc(c.to.join(' ')) : '<i>xoá</i>'}</span>`).join('') + '<button class="small-btn" id="undoEdit">Hoàn tác</button>';
+  $('#undoEdit').onclick = () => { $('#refText').value = rg.text; renderDiff(); };
+}
+$('#refText').addEventListener('input', renderDiff);
+$('#toEdit').onclick = () => go('edit');
+
+/* ---------------- scoring ---------------- */
+let scoring = false;
+async function doScore() {
+  if (scoring) return;
+  const rg = R.recog; if (!rg || rg.status === 'running') return;
+  const ref = $('#refText').value.trim();
+  if (!ref) return say('Hãy gõ câu bạn định nói trước khi chấm.', { info: true });
+  if (!azReady()) return say('Chưa có API key Azure để chấm điểm.', openSettingsAct);
+  if (quotaLeft() < R.dur) return say('Đã chạm mốc khoá an toàn (4 giờ 30 phút) của hạn mức miễn phí tháng này. App ngừng chấm để không vượt 5 giờ miễn phí; tháng sau sẽ tự mở lại.');
+  scoring = true; const btn = $('#scoreBtn'); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Đang chấm…';
+  const t0 = performance.now();
+  try {
+    let segs, scripted;
+    if (rg.status === 'done' && norm(ref) === norm(rg.text) && rg.segs?.length) { segs = rg.segs; scripted = false; }
+    else {
+      const out = await recognizeBuffer(ref, true);
+      if (out.err && !out.segs.length) { say(out.err.details === 'local-quota' ? 'Đã chạm mốc khoá an toàn của hạn mức miễn phí tháng này.' : azErrMsg(out.err), /key|Region/.test(azErrMsg(out.err)) ? openSettingsAct : {}); return; }
+      if (!out.segs.length) { say('Azure không nghe rõ lời nói trong bản ghi. Thử ghi lại, nói to, rõ và gần micro hơn.'); return; }
+      segs = out.segs; scripted = true;
+    }
+    const res = analyze(segs, { ref, scripted });
+    res.ms = performance.now() - t0;
+    R.result = res; R.lastRef = ref;
+    prepAI(res);
+    renderResult();
+    go('result');
+    if (S.gemKey && S.gemModel && S.aiAuto) aiStress();
+  } catch (e) {
+    say(e.message === 'timeout' ? 'Azure phản hồi quá lâu. Kiểm tra mạng rồi bấm chấm lại.' : e.message === 'sdk' ? 'Chưa tải được thư viện Azure. Kiểm tra mạng rồi tải lại trang.' : 'Lỗi khi chấm: ' + e.message);
+  } finally { scoring = false; btn.disabled = false; btn.textContent = 'Chấm điểm'; }
+}
+$('#scoreBtn').onclick = doScore;
+
+/* ---------------- analysis (Vietnamese feedback engine) ---------------- */
+const VOW = /[aeiouæɑɒɔɛɪʊʌəɜɝɚɐ]/;
+const isV = (p) => VOW.test(p);
+const FUNC = new Set('a an the to of at in on for and but or as is are was were am be been do does did have has had can could will would shall should from with by it its that this than then them they he she we you i me my your our their his her him us so not if into up out'.split(' '));
+const HARD = new Set(['θ', 'ð', 'ʃ', 'ʒ', 'z', 'æ', 'ɪ', 'v', 'ɹ', 'r', 'l', 'tʃ', 'dʒ', 'ʊ', 'ŋ']);
+const TIP = {
+  'θ': 'thè nhẹ đầu lưỡi ra giữa hai hàm răng, thổi hơi qua khe, không rung cổ họng. Đừng chạm lưỡi vào chân răng (sẽ thành /t/) hay xì hơi như /s/.',
+  'ð': 'giống /θ/ (đầu lưỡi giữa hai hàm răng) nhưng rung dây thanh, đặt tay lên cổ sẽ thấy rung. Đừng đọc thành /d/ hay /z/.',
+  'ʃ': 'chu môi ra trước, lưỡi lùi ra sau chân răng, thổi hơi như "suỵt". Khác /s/ ở chỗ môi tròn và lưỡi lùi vào trong.',
+  'ʒ': 'như /ʃ/ (môi chu, lưỡi lùi) nhưng rung dây thanh, như trong "measure".',
+  'tʃ': 'đầu lưỡi chạm chân răng trên rồi bật ra thành /ʃ/, môi hơi chu: "ch" bật hơi mạnh.',
+  'dʒ': 'như /tʃ/ nhưng rung dây thanh, môi hơi chu, như "j" trong "job".',
+  's': 'đầu lưỡi gần chân răng trên, xì hơi rõ. Ở cuối từ phải nghe được tiếng "xì", đừng bỏ.',
+  'z': 'như /s/ nhưng rung dây thanh, nghe như tiếng ong "zzz". Người Việt hay đọc thành /s/ hoặc bỏ mất ở cuối từ.',
+  'v': 'răng trên chạm nhẹ môi dưới, rung dây thanh. Ở cuối từ vẫn giữ rung, đừng thành /f/ hay bỏ đi.',
+  'f': 'răng trên chạm nhẹ môi dưới, thổi hơi, không rung.',
+  'ɹ': 'cong nhẹ đầu lưỡi về sau, không chạm vòm miệng, môi hơi tròn. Không rung lưỡi như "r" tiếng Việt.',
+  'r': 'cong nhẹ đầu lưỡi về sau, không chạm vòm miệng, môi hơi tròn. Không rung lưỡi như "r" tiếng Việt.',
+  'l': 'đầu lưỡi chạm chân răng trên. Ở cuối từ (như "feel") giữ lưỡi chạm, đừng bỏ hoặc đọc thành "u".',
+  'p': 'mím hai môi để chặn hơi. Ở cuối từ phải mím môi lại một nhịp, đừng bỏ.',
+  'b': 'mím hai môi, rung dây thanh. Ở cuối từ vẫn mím môi lại, đừng bỏ.',
+  't': 'đầu lưỡi chạm chân răng trên để chặn hơi. Ở cuối từ giữ lưỡi chạm một nhịp, đừng bỏ.',
+  'd': 'như /t/ nhưng rung dây thanh. Ở cuối từ giữ lưỡi chạm chân răng, có thể nối sang nguyên âm của từ sau.',
+  'k': 'cuống lưỡi chạm ngạc mềm (phía trong vòm miệng) để chặn hơi, bật nhẹ. Ở cuối từ phải có điểm chặn này, đừng bỏ.',
+  'g': 'như /k/ (cuống lưỡi chạm ngạc mềm) nhưng rung dây thanh.',
+  'ŋ': 'cuống lưỡi chạm ngạc mềm, hơi ra mũi như "ng". Không thêm /g/ phía sau.',
+  'n': 'đầu lưỡi chạm chân răng trên, hơi ra mũi. Cuối từ đừng đọc thành "ng".',
+  'm': 'mím môi, hơi ra mũi. Cuối từ giữ môi mím.',
+  'h': 'thở hơi nhẹ ra từ cổ họng, đừng bỏ âm /h/ ở đầu từ.',
+  'w': 'chu tròn môi rồi mở nhanh sang nguyên âm sau.',
+  'j': 'lưỡi nâng gần vòm miệng như "d" miền Nam, "y" trong "yes".',
+  'æ': 'mở miệng rộng, kéo khoé môi sang hai bên, lưỡi thấp đẩy ra trước: âm nằm giữa "e" và "a". Đừng đọc thành "e".',
+  'ɛ': 'như "e" tiếng Việt, miệng mở vừa, ngắn.',
+  'ɪ': 'ngắn, thả lỏng, nằm giữa "i" và "ê". Đừng kéo dài thành /i/.',
+  'i': 'dài, khoé môi kéo sang hai bên như đang cười.',
+  'ʊ': 'ngắn, môi tròn nhẹ, thả lỏng (như "book"). Đừng kéo thành /u/ dài.',
+  'u': 'dài, chu tròn môi (như "food").',
+  'ʌ': 'ngắn, miệng mở vừa, như "â" tiếng Việt.',
+  'ə': 'âm yếu, rất ngắn, miệng thả lỏng như "ơ" nhẹ. Dùng ở âm tiết không nhấn.',
+  'ɑ': 'mở miệng rộng, lưỡi thấp, như "a" kéo dài.',
+  'ɔ': 'môi tròn, mở rộng, như "o" tiếng Việt.',
+  'ɝ': 'như "ơ" nhưng cong nhẹ đầu lưỡi lên (âm r).',
+  'ɚ': 'như "ơ" ngắn, cong nhẹ đầu lưỡi (âm r).',
+  'eɪ': 'trượt từ "ê" sang "i": như "ây".',
+  'aɪ': 'trượt từ "a" sang "i": như "ai".',
+  'oʊ': 'trượt từ "ô" sang "u", môi tròn dần: như "âu".',
+  'aʊ': 'trượt từ "a" sang "u": như "ao".',
+  'ɔɪ': 'trượt từ "o" sang "i": như "oi".'
+};
+const tip = (p) => TIP[p] || TIP[p.replace(/ː/g, '')] || 'nghe mẫu ở tốc độ 0.75x, nhại riêng âm này vài lần rồi ghép lại vào cả từ.';
+const sc = (v) => v >= 80 ? 'g' : v >= 60 ? 'y' : 'r';
+const colorOf = (v) => v >= 80 ? 'var(--green)' : v >= 60 ? 'var(--yel)' : 'var(--red)';
+const inkOf = (v) => v >= 80 ? 'var(--green-ink)' : v >= 60 ? 'var(--yel-ink)' : 'var(--red-ink)';
+const vnNum = (x, d = 1) => String(Math.round(x * 10 ** d) / 10 ** d).replace('.', ',');
+
+function phonesOf(w) { return (w.Phonemes || []).map((p) => ({ p: p.Phoneme, acc: p.PronunciationAssessment?.AccuracyScore ?? 100, nb: p.PronunciationAssessment?.NBestPhonemes || [] })); }
+function heard(ph) {
+  // approximate what was said, from scores and n-best phonemes
+  return ph.map((x) => {
+    if (x.acc >= 60) return x.p;
+    const top = x.nb.find((n) => n.Phoneme && n.Phoneme !== x.p);
+    if (x.acc < 25 && (!top || top.Score < 50)) return '';
+    if (top && top.Score >= 40 && (!x.nb[0] || x.nb[0].Phoneme !== x.p || top.Score > x.acc)) return top.Phoneme;
+    return x.p;
+  }).join('');
+}
+function subOf(x) { const top = x.nb.find((n) => n.Phoneme && n.Phoneme !== x.p); return top && top.Score >= 40 ? top.Phoneme : null; }
+function finalCons(ph) { const out = []; for (let i = ph.length - 1; i >= 0 && !isV(ph[i].p); i--) out.unshift(i); return out; }
+
+function analyze(segs, { ref, scripted }) {
+  const words = [];
+  let wsum = 0, acc = 0, flu = 0, pros = 0, prosW = 0, pron = 0, comp = null;
+  for (const sg of segs) {
+    const nb = sg.NBest[0], pa = nb.PronunciationAssessment || {};
+    const d = Math.max(1, sg.Duration || (nb.Words || []).reduce((s, w) => s + (w.Duration || 0), 0));
+    wsum += d; acc += (pa.AccuracyScore ?? 0) * d; flu += (pa.FluencyScore ?? 0) * d; pron += (pa.PronScore ?? pa.AccuracyScore ?? 0) * d;
+    if (pa.ProsodyScore != null) { pros += pa.ProsodyScore * d; prosW += d; }
+    if (pa.CompletenessScore != null) comp = Math.min(comp ?? 100, pa.CompletenessScore);
+    for (const w of nb.Words || []) words.push(w);
+  }
+  const O = { acc: acc / wsum, flu: flu / wsum, pron: pron / wsum, pros: prosW ? pros / prosW : null, comp: scripted ? comp : null };
+  // map display tokens to the reference text when counts match
+  const refTok = ref.split(/\s+/).filter(Boolean);
+  const real = words.filter((w) => w.PronunciationAssessment?.ErrorType !== 'Insertion');
+  const useRef = refTok.length === real.length;
+  let k = 0;
+  const W = words.map((w, i) => {
+    const pa = w.PronunciationAssessment || {}, ins = pa.ErrorType === 'Insertion';
+    const disp = !ins && useRef ? refTok[k++] : w.Word;
+    const ph = phonesOf(w);
+    const brk = pa.Feedback?.Prosody?.Break || {};
+    const into = pa.Feedback?.Prosody?.Intonation || {};
+    return {
+      i, word: w.Word, disp, acc: pa.AccuracyScore ?? 0, err: pa.ErrorType || 'None', ph,
+      start: (w.Offset || 0) / TICKS, end: ((w.Offset || 0) + (w.Duration || 0)) / TICKS,
+      syl: (w.Syllables || []).map((s) => ({ s: s.Syllable, g: s.Grapheme, acc: s.PronunciationAssessment?.AccuracyScore, dur: (s.Duration || 0) / TICKS })),
+      breakErr: brk.ErrorTypes || [], breakLen: (brk.BreakLength || 0) / TICKS, unexp: brk.UnexpectedBreak?.Confidence, missing: brk.MissingBreak?.Confidence,
+      monotone: (into.ErrorTypes || []).includes('Monotone')
+    };
+  });
+  const spoken = W.filter((w) => w.err !== 'Omission' && w.err !== 'Insertion');
+  const C = [];
+  const fixes = [];
+  const segOf = (w, w2) => ({ s: Math.max(0, w.start - 0.08), e: (w2 || w).end + 0.12 });
+  const ipa = (s) => '/' + s + '/';
+  const wl = (w) => (w.disp || w.word).replace(/[^\w'’-]/g, '');
+
+  /* 1. final consonants */
+  {
+    const good = [], fix = []; let tot = 0, n = 0;
+    for (const w of spoken) {
+      const fc = finalCons(w.ph); if (!fc.length) continue;
+      const scs = fc.map((j) => w.ph[j].acc); const m = Math.min(...scs);
+      tot += scs.reduce((a, b) => a + b, 0) / scs.length; n++;
+      if (m < 60) {
+        const bad = fc.filter((j) => w.ph[j].acc < 60).map((j) => w.ph[j]);
+        const lost = bad.filter((x) => x.acc < 30).map((x) => x.p), weak = bad.filter((x) => x.acc >= 30).map((x) => x.p);
+        const target = bad[0].p;
+        const next = W[w.i + 1], linkHint = next && next.ph[0] && isV(next.ph[0].p) ? ` Nối luôn sang "${wl(next)}" để âm cuối được nghe rõ.` : '';
+        fix.push({ where: wl(w), said: ipa(heard(w.ph)) + (lost.length ? ' (mất ' + lost.map(ipa).join(', ') + ')' : ' (' + weak.map(ipa).join(', ') + ' yếu)'), want: ipa(w.ph.map((x) => x.p).join('')),
+          how: tip(target).replace(/^./, (c) => c.toUpperCase()) + linkHint, seg: segOf(w), sample: wl(w), sev: m, wi: w.i });
+      } else if (m >= 85 && good.length < 3) good.push(`"${wl(w)}" giữ rõ âm cuối ${fc.map((j) => ipa(w.ph[j].p)).join('')}.`);
+    }
+    const v = n ? tot / n : null;
+    if (!n) good.push('Câu này không có từ nào kết thúc bằng phụ âm.');
+    else if (!good.length && !fix.length) good.push('Các âm cuối ở mức chấp nhận được.');
+    if (n && !good.length && fix.length) good.push(`${n - fix.length}/${n} từ có phụ âm cuối được đọc đủ.`);
+    C.push({ key: 'final', name: 'Âm cuối', v, tag: 'Azure', good, fix });
+    fixes.push(...fix);
+  }
+  /* 2. phonemes */
+  {
+    const good = [], fix = [];
+    const bestHard = [];
+    for (const w of W) {
+      if (w.err === 'Omission') { fix.push({ where: wl(w), said: '(bỏ sót)', want: ipa(w.ph.map((x) => x.p).join('')), how: 'Bạn bỏ sót từ này. Nghe lại mẫu và nói đủ từng từ, kể cả từ ngắn.', seg: null, sample: wl(w), sev: 0, wi: w.i }); continue; }
+      if (w.err === 'Insertion') { fix.push({ where: wl(w), said: 'thừa từ', want: '(không có trong câu)', how: 'Bạn nói thêm từ này, câu chuẩn không có. Bám sát câu mẫu.', seg: segOf(w), sample: '', sev: 30, wi: w.i }); continue; }
+      const fc = new Set(finalCons(w.ph));
+      w.ph.forEach((x, j) => {
+        if (fc.has(j)) return;
+        if (x.acc < 60) {
+          const s = subOf(x);
+          fix.push({ where: wl(w) + ' · ' + ipa(x.p), said: s ? ipa(s) + ' (trong ' + ipa(heard(w.ph)) + ')' : ipa(heard(w.ph)), want: ipa(x.p) + ' (trong ' + ipa(w.ph.map((y) => y.p).join('')) + ')',
+            how: (s ? `Âm ${ipa(x.p)} bị đọc thành ${ipa(s)}. ` : `Âm ${ipa(x.p)} chưa chuẩn (${Math.round(x.acc)} điểm). `) + 'Cách đặt: ' + tip(x.p), seg: segOf(w), sample: wl(w), sev: x.acc, wi: w.i });
+        } else if (x.acc >= 90 && HARD.has(x.p)) bestHard.push({ w: wl(w), p: x.p, acc: x.acc });
+      });
+    }
+    const seen = new Set();
+    for (const b of bestHard.sort((a, c) => c.acc - a.acc)) { if (seen.has(b.p) || good.length >= 3) continue; seen.add(b.p); good.push(`Âm khó ${ipa(b.p)} trong "${b.w}" rất chuẩn (${Math.round(b.acc)}).`); }
+    const greens = spoken.filter((w) => w.acc >= 80).length;
+    if (spoken.length) good.unshift(`${greens}/${spoken.length} từ phát âm đạt (màu xanh).`);
+    C.push({ key: 'phon', name: 'Phát âm từng âm', v: O.acc, tag: 'Azure', good, fix });
+    fixes.push(...fix);
+  }
+  /* 3. fluency & pauses */
+  {
+    const good = [], fix = [];
+    let pause = 0;
+    for (let i = 1; i < spoken.length; i++) {
+      const a = spoken[i - 1], b = spoken[i], gap = b.start - a.end;
+      const flagged = b.breakErr.includes('UnexpectedBreak');
+      if ((flagged && gap > 0.25) || gap > 0.7) {
+        pause += gap;
+        fix.push({ where: wl(a) + ' ⏸ ' + wl(b), said: 'ngắt ' + vnNum(gap) + ' giây', want: 'đọc liền', how: 'Chỗ này không cần ngắt. Đọc liền hai từ trong một hơi' + (a.ph.length && b.ph[0] && !isV(a.ph[a.ph.length - 1].p) && isV(b.ph[0].p) ? `, nối âm cuối của "${wl(a)}" sang "${wl(b)}".` : '.'), seg: segOf(a, b), sample: wl(a) + ' ' + wl(b), sev: 55, wi: b.i });
+      }
+      if (b.breakErr.includes('MissingBreak')) fix.push({ where: 'trước "' + wl(b) + '"', said: 'đọc liền', want: 'ngắt nhẹ', how: 'Ở dấu câu nên ngừng một nhịp ngắn để người nghe theo kịp ý.', seg: segOf(a, b), sample: '', sev: 70, wi: b.i });
+    }
+    const span = spoken.length ? spoken[spoken.length - 1].end - spoken[0].start - pause : 0;
+    const wps = span > 0 ? spoken.length / span : 0;
+    if (!fix.some((f) => f.said.startsWith('ngắt'))) good.push('Không ngập ngừng hay ngắt sai chỗ.');
+    if (wps >= 2 && wps <= 4.2) good.push(`Tốc độ ${vnNum(wps)} từ/giây, gần tốc độ nói tự nhiên.`);
+    else if (wps > 0 && wps < 2) fix.push({ where: 'cả câu', said: vnNum(wps) + ' từ/giây', want: 'khoảng 2,5–3 từ/giây', how: 'Bạn nói hơi chậm. Luyện từng cụm 3–4 từ cho trôi rồi ghép lại, đọc nhẹ các từ ngắn (to, of, the) để tăng tốc tự nhiên.', seg: null, sample: '', sev: 65 });
+    else if (wps > 4.2) fix.push({ where: 'cả câu', said: vnNum(wps) + ' từ/giây', want: 'khoảng 2,5–3 từ/giây', how: 'Bạn nói hơi nhanh, dễ nuốt âm. Chậm lại một chút để giữ đủ âm cuối.', seg: null, sample: '', sev: 70 });
+    if (O.comp != null && O.comp >= 95) good.push('Nói đủ toàn bộ câu.');
+    C.push({ key: 'flu', name: 'Trôi chảy, ngắt nghỉ', v: O.flu, tag: 'Azure', good, fix });
+    fixes.push(...fix);
+  }
+  /* 4. intonation & rhythm */
+  {
+    const good = [], fix = [];
+    const fw = spoken.filter((w) => FUNC.has(norm(w.word)) && w.ph.length), cw = spoken.filter((w) => !FUNC.has(norm(w.word)) && w.ph.length);
+    const per = (arr) => arr.reduce((s, w) => s + (w.end - w.start) / w.ph.length, 0) / (arr.length || 1);
+    if (fw.length >= 2 && cw.length >= 2) {
+      const r = per(fw) / per(cw);
+      if (r > 0.85) fix.push({ where: [...new Set(fw.map((w) => norm(w.word)))].slice(0, 5).join(', '), said: 'đọc rõ, đều như từ chính', want: 'đọc nhẹ, nhanh (/tə/, /ət/, /ðə/, /əv/…)', how: 'Tiếng Anh có nhịp nhấn: từ chức năng đọc lướt, nguyên âm thành /ə/, để dồn sức cho từ chính (' + cw.slice(0, 4).map(wl).join(', ') + '). Đừng đọc đều từng từ như tiếng Việt.', seg: null, sample: '', sev: 62 });
+      else good.push('Từ chức năng (to, the, of…) được đọc nhẹ và nhanh hơn từ chính, nhịp tự nhiên.');
+    }
+    if (O.pros != null) {
+      if (W.some((w) => w.monotone)) fix.push({ where: 'cả câu', said: 'giọng đều đều', want: 'lên xuống rõ hơn', how: 'Nhấn và lên giọng nhẹ ở từ quan trọng, hạ giọng ở cuối câu kể. Nghe mẫu và nhại theo đường lên xuống của giọng, chưa cần đúng từng âm.', seg: null, sample: '', sev: 60 });
+      else if (O.pros >= 75) good.push('Giọng có lên xuống tự nhiên, không đều đều.');
+    }
+    C.push({ key: 'pros', name: 'Ngữ điệu, nhịp', v: O.pros, tag: O.pros != null ? 'Azure · US' : 'Chỉ có với US', good, fix, note: O.pros == null ? 'Azure chỉ chấm ngữ điệu cho giọng US. Phần trên là nhận xét nhịp ước lượng từ thời lượng từng từ.' : '' });
+    fixes.push(...fix);
+  }
+  /* 5. word stress (AI) */
+  C.push({ key: 'wstress', name: 'Trọng âm từ', v: null, tag: 'AI ước lượng', good: [], fix: [], ai: true });
+  /* 6. linking */
+  {
+    const good = [], fix = []; let ok = 0, n = 0;
+    for (let i = 1; i < spoken.length; i++) {
+      const a = spoken[i - 1], b = spoken[i];
+      if (!a.ph.length || !b.ph.length || b.i !== a.i + 1) continue;
+      const last = a.ph[a.ph.length - 1].p, first = b.ph[0].p, gap = b.start - a.end;
+      let type = null, join = '';
+      if (!isV(last) && isV(first)) { type = 'cv'; join = `"${wl(a)}‿${wl(b)}": đẩy ${ipa(last)} sang đầu "${wl(b)}"`; }
+      else if (isV(last) && isV(first)) {
+        if (/(i|ɪ|eɪ|aɪ|ɔɪ)$/.test(last)) { type = 'j'; join = `"${wl(a)}‿${wl(b)}": chèn nhẹ /j/ ở giữa`; }
+        else if (/(u|ʊ|oʊ|aʊ)$/.test(last)) { type = 'w'; join = `"${wl(a)}‿${wl(b)}": chèn nhẹ /w/ ở giữa`; }
+      }
+      if (!type) continue;
+      n++;
+      const linked = gap < 0.09 && !b.breakErr.includes('UnexpectedBreak');
+      if (linked) { ok++; if (good.length < 3) good.push(`Đã nối "${wl(a)}‿${wl(b)}" tự nhiên.`); }
+      else fix.push({ where: wl(a) + '‿' + wl(b), said: wl(a) + ' | ' + wl(b) + (gap > 0.05 ? ' (hở ' + vnNum(gap) + 's)' : ''), want: 'đọc liền', how: join.replace(/^"[^"]+": /, '').replace(/^./, (c) => c.toUpperCase()) + ', đọc hai từ như một từ.', seg: segOf(a, b), sample: wl(a) + ' ' + wl(b), sev: 58, wi: b.i, link: true });
+    }
+    if (!n) good.push('Câu này không có chỗ cần nối âm.');
+    C.push({ key: 'link', name: 'Nối âm', v: n ? (ok / n) * 100 : null, tag: 'Ước lượng', good, fix, note: 'Ước lượng từ khoảng hở thời gian giữa hai từ.' });
+    fixes.push(...fix);
+  }
+  /* 7. sentence stress (AI) */
+  C.push({ key: 'sstress', name: 'Trọng âm câu', v: null, tag: 'AI ước lượng', good: [], fix: [], ai: true });
+
+  // links to mark between words
+  const linkAfter = new Set();
+  C.find((c) => c.key === 'link').fix.forEach((f) => linkAfter.add(f.wi - 1));
+  const top = [...fixes].filter((f) => f.where !== 'cả câu' || f.sev < 62).sort((a, b) => a.sev - b.sev);
+  const topU = []; const seenW = new Set();
+  for (const f of top) { const key = f.where.split(' · ')[0]; if (seenW.has(key)) continue; seenW.add(key); topU.push(f); if (topU.length === 3) break; }
+  return { O, W, C, top: topU, linkAfter, ref, scripted };
+}
+
+/* ---------------- render result ---------------- */
+function band(v) { return v >= 85 ? 'Tốt' : v >= 70 ? 'Khá' : v >= 50 ? 'Trung bình' : 'Cần luyện thêm'; }
+function headline(res) {
+  const sc2 = res.C.filter((c) => c.v != null);
+  if (!sc2.length) return band(res.O.pron) + '.';
+  const best = sc2.reduce((a, b) => (b.v > a.v ? b : a)), worst = sc2.reduce((a, b) => (b.v < a.v ? b : a));
+  if (worst.v >= 80) return band(res.O.pron) + '. Các tiêu chí đều đạt, ' + best.name.toLowerCase() + ' tốt nhất.';
+  return band(res.O.pron) + '. ' + best.name + ' tốt nhất, ' + worst.name.toLowerCase() + ' cần sửa nhiều nhất.';
+}
+function topText(f) {
+  if (f.link) return `"${f.where}" chưa nối âm.`;
+  if (f.said.startsWith('ngắt')) return `Ngắt giữa ${f.where.replace(' ⏸ ', ' và ')} (${f.said.replace('ngắt ', '')}).`;
+  if (f.said === '(bỏ sót)') return `Bỏ sót từ "${f.where}".`;
+  return `"${f.where.split(' · ')[0]}": bạn nói ${f.said.split(' (')[0]}, cần ${f.want.split(' (')[0]}.`;
+}
+function critHTML(c, idx) {
+  const meter = c.v != null ? `<div class="meter"><i style="width:${Math.round(c.v)}%;background:${colorOf(c.v)}"></i></div>` : '';
+  const score = c.v != null ? `<b style="font-size:18px;color:${inkOf(c.v)}">${Math.round(c.v)}</b>` : '<b style="font-size:15px;color:var(--mute)">–</b>';
+  let body = '';
+  if (c.ai && c.loading) body = '<div class="note"><span class="spinner"></span> AI đang ước lượng…</div>';
+  else if (c.ai && c.unavailable) body = `<div class="note">${esc(c.unavailable)}</div>`;
+  else {
+    if (c.good.length) body += `<div style="display:flex;flex-direction:column;gap:6px"><div class="good-h">✓ Bạn làm tốt</div>${c.good.map((g) => `<div class="good">${esc(g)}</div>`).join('')}</div>`;
+    if (c.fix.length) body += `<div style="display:flex;flex-direction:column;gap:8px"><div class="fix-h">✗ Cần sửa</div>${c.fix.map((f, j) => `
+      <div class="fix">
+        <div class="wh">${esc(f.where)}</div>
+        <div class="sd"><span style="color:var(--red-ink);font-weight:600">Bạn nói: </span><span class="ipa">${esc(f.said)}</span><span style="color:var(--mute)"> → </span><span style="color:var(--green-ink);font-weight:600">Cần: </span><span class="ipa">${esc(f.want)}</span></div>
+        <div class="how"><b>Cách sửa:</b> ${esc(f.how)}</div>
+        <div class="acts">${f.seg ? `<button class="b-you" data-play="${idx}:${j}">▶ Nghe bạn nói</button>` : ''}${f.sample ? `<button class="b-model" data-say="${esc(f.sample)}">▶ Nghe mẫu</button>` : ''}</div>
+      </div>`).join('')}</div>`;
+    else if (!c.ai || c.done) body += '<div style="font-size:14px;color:var(--green-ink);font-weight:600">Không có lỗi cần sửa ở tiêu chí này.</div>';
+    if (c.note) body += `<div class="note">${esc(c.note)}</div>`;
+  }
+  return `<div class="crit">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>${esc(c.name)}</h3><div class="row"><span class="tag ${/AI/.test(c.tag) ? 'ai' : ''}">${esc(c.tag)}</span>${score}</div></div>
+      ${meter}
+    </div>${body}</div>`;
+}
+function renderResult() {
+  const res = R.result; if (!res) return;
+  $('#resEmpty').classList.add('hidden');
+  const b = $('#resBody'); b.classList.remove('hidden');
+  const p = Math.round(res.O.pron);
+  const words = res.W.map((w, i) => {
+    const cls = w.err === 'Omission' ? 'r om' : w.err === 'Insertion' ? 'y' : sc(w.acc);
+    return `<button class="w ${cls}" data-w="${i}" aria-label="${esc(w.disp)}, ${Math.round(w.acc)} điểm">${esc(w.disp)}</button>${res.linkAfter.has(i) ? '<span class="lk" aria-hidden="true">‿</span>' : ''}`;
+  }).join('');
+  b.innerHTML = `
+    <div class="row" style="gap:16px">
+      <div class="ring" style="--p:${p}%"><div><b>${p}</b><span>/100</span></div></div>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div style="font-size:17px;font-weight:700;line-height:1.3">${esc(headline(res))}</div>
+        <div class="note">${res.ms != null ? 'Chấm xong sau ' + vnNum(res.ms / 1000) + ' giây' : 'Kết quả mẫu'}${res.scripted ? '' : ' · chấm sẵn trong lúc ghi'}</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="label">Câu của bạn · bấm vào từ để xem chi tiết</div>
+      <div class="words">${words}</div>
+      <div class="legend"><span><b style="color:var(--green-ink)">Xanh</b> đạt</span><span><b style="color:var(--yel-ink)">Vàng</b> cần chỉnh</span><span><b style="color:var(--red-ink)">Đỏ</b> sai rõ</span><span><b style="color:var(--blue)">‿</b> chỗ nên nối âm</span></div>
+    </div>
+    ${res.top.length ? `<div class="top3"><h3>Sửa ${res.top.length} lỗi này trước</h3>${res.top.map((f, i) => `<div class="it"><span class="num">${i + 1}</span><span>${esc(topText(f))}</span></div>`).join('')}</div>` : '<div class="box" style="background:var(--green-soft);color:var(--green-ink);font-weight:600">Không có lỗi đáng kể. Thử câu dài hơn hoặc tăng tốc độ nói nhé!</div>'}
+    <div class="label" style="margin-top:4px">Chi tiết từng tiêu chí: điểm tốt và cách sửa</div>
+    <div id="crits" style="display:flex;flex-direction:column;gap:14px">${res.C.map(critHTML).join('')}</div>
+    <div class="ai-card ${res.ai ? '' : 'hidden'}" id="aiCard">
+      <div class="row" style="justify-content:space-between"><b style="font-size:16px">Nhận xét sâu của AI</b><span class="note" id="aiState"></span></div>
+      <div id="aiText"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button class="btn soft" id="askAI">Hỏi AI sâu hơn</button>
+      <button class="btn rec narrow-only" id="newRec">Ghi bản mới</button>
+    </div>`;
+  if (res.ai) paintAI();
+  bindResult();
+}
+function bindResult() {
+  const b = $('#resBody'), res = R.result;
+  $$('[data-w]', b).forEach((el) => el.onclick = () => openWord(+el.dataset.w));
+  $$('[data-play]', b).forEach((el) => el.onclick = () => { const [ci, fi] = el.dataset.play.split(':').map(Number); const f = res.C[ci].fix[fi]; if (f.seg) playRange(f.seg.s, f.seg.e); });
+  $$('[data-say]', b).forEach((el) => el.onclick = () => speak(el.dataset.say));
+  $('#askAI').onclick = aiDeep;
+  const nr = $('#newRec'); if (nr) nr.onclick = () => { go('record'); };
+}
+function rerenderCrits() { const box = $('#crits'); if (box && R.result) { box.innerHTML = R.result.C.map(critHTML).join(''); bindResult(); } }
+
+/* ---------------- TTS model voice ---------------- */
+let voices = [];
+function loadVoices() { try { voices = speechSynthesis.getVoices(); } catch (e) {} }
+if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function speak(text) {
+  if (!('speechSynthesis' in window)) return say('Trình duyệt này không có giọng đọc mẫu.', { info: true });
+  stopPlayback();
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = S.accent; u.rate = 0.85;
+  const v = voices.find((x) => x.lang === S.accent && /enhanced|premium|natural|google/i.test(x.name)) || voices.find((x) => x.lang === S.accent) || voices.find((x) => x.lang.startsWith('en'));
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+
+/* ---------------- word sheet ---------------- */
+let lastFocus = null;
+function openWord(i) {
+  const res = R.result, w = res.W[i]; if (!w) return;
+  lastFocus = document.activeElement;
+  const std = w.ph.map((x) => x.p).join(''), hv = heard(w.ph);
+  const fc = new Set(finalCons(w.ph));
+  const notes = [];
+  if (w.err === 'Omission') notes.push('<b>Bạn bỏ sót từ này.</b> Nói đủ từng từ trong câu, kể cả từ ngắn.');
+  if (w.err === 'Insertion') notes.push('<b>Từ này không có trong câu chuẩn.</b>');
+  w.ph.forEach((x, j) => {
+    if (x.acc >= 60) return;
+    const s = subOf(x);
+    if (fc.has(j)) notes.push(`<b>Âm cuối /${esc(x.p)}/ ${x.acc < 30 ? 'bị nuốt' : 'yếu'}.</b> ${esc(tip(x.p).replace(/^./, (c) => c.toUpperCase()))}`);
+    else notes.push(`<b>/${esc(x.p)}/ ${s ? 'thành /' + esc(s) + '/' : 'chưa chuẩn'}.</b> ${esc(tip(x.p).replace(/^./, (c) => c.toUpperCase()))}`);
+  });
+  if (w.breakErr.includes('UnexpectedBreak') && w.breakLen > 0.2) notes.push(`<b>Ngắt ${vnNum(w.breakLen)} giây trước từ này.</b> Câu không cần ngắt ở đây.`);
+  if (!notes.length) notes.push('Từ này đạt, không có âm nào sai rõ.');
+  const multi = w.syl.length > 1 ? `<div class="note">Âm tiết: ${w.syl.map((s) => `<span class="ipa">${esc(s.s || s.g)}</span> ${vnNum(s.dur * 1000, 0)}ms`).join(' · ')}</div>` : '';
+  $('#sheet').innerHTML = `
+    <div class="grab"></div>
+    <div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div><div id="sheetWord" style="font-size:34px;font-weight:700;line-height:1.05">${esc(w.disp)}</div>
+      <div style="font-size:15px;font-weight:600;color:${inkOf(w.acc)}">Điểm ${Math.round(w.acc)} · ${w.acc >= 80 ? 'đạt' : w.acc >= 60 ? 'cần chỉnh' : 'sai rõ'}</div></div>
+      <button class="icon-btn" id="sheetClose" aria-label="Đóng">✕</button>
+    </div>
+    <div class="row" style="flex-wrap:wrap">
+      ${w.err !== 'Omission' ? '<button class="pill" id="sheetYou" style="height:44px">▶ Nghe bạn nói</button>' : ''}
+      <button class="pill" id="sheetModel" style="height:44px">▶ Nghe mẫu</button>
+    </div>
+    <div class="two">
+      <div style="background:var(--soft)"><div class="note">IPA chuẩn (${S.accent === 'en-US' ? 'US' : 'UK'})</div><div class="ipa" style="font-size:24px;font-weight:600">/${esc(std)}/</div></div>
+      <div style="background:${w.acc >= 80 ? 'var(--w-g-bg)' : 'var(--w-r-bg)'}"><div class="note">Bạn phát âm gần như</div><div class="ipa" style="font-size:24px;font-weight:600;color:${inkOf(w.acc)}">/${esc(hv || '–')}/</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px"><div class="label">Từng âm vị</div>
+      <div class="ph-grid">${w.ph.map((x) => { const s = subOf(x); return `<div class="ph ${sc(x.acc)}"><div class="s ipa">${esc(x.p)}</div><div class="v">${Math.round(x.acc)}</div><div class="n">${x.acc >= 80 ? 'tốt' : s && x.acc < 60 ? 'nghe như /' + esc(s) + '/' : x.acc < 30 ? 'gần mất' : 'cần chỉnh'}</div></div>`; }).join('')}</div>
+      ${multi}
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5">${notes.map((n) => `<div>${n}</div>`).join('')}</div>
+    <div class="note">"Gần như" là ước lượng từ điểm số và các âm Azure nghe được, không phải bản ghi IPA chính xác.</div>`;
+  $('#sheetWrap').classList.remove('hidden');
+  $('#sheetClose').onclick = closeSheet; $('#sheetClose').focus();
+  const y = $('#sheetYou'); if (y) y.onclick = () => playRange(w.start - 0.05, w.end + 0.1);
+  $('#sheetModel').onclick = () => speak(w.disp.replace(/[^\w'’-]/g, ''));
+}
+function closeSheet() { $('#sheetWrap').classList.add('hidden'); lastFocus?.focus?.(); }
+$('#sheetWrap').addEventListener('click', (e) => { if (e.target.id === 'sheetWrap') closeSheet(); });
+
+/* ---------------- Gemini ---------------- */
+const GEM = 'https://generativelanguage.googleapis.com/v1beta/';
+async function gemFetch(path, body, stream) {
+  if (!navigator.onLine) throw new Error('Mất mạng, không gọi được AI.');
+  const r = await fetch(GEM + path, { method: body ? 'POST' : 'GET', headers: Object.assign({ 'x-goog-api-key': S.gemKey.trim() }, body ? { 'Content-Type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined });
+  if (!r.ok) {
+    let msg = ''; try { msg = (await r.json()).error?.message || ''; } catch (e) {}
+    if (r.status === 400 && /key/i.test(msg) || r.status === 401 || r.status === 403) throw new Error('Gemini key sai hoặc chưa bật. Kiểm tra lại trong Cài đặt.');
+    if (r.status === 429) throw new Error('Đã hết lượt AI miễn phí (theo phút hoặc theo ngày). Đợi một lát hoặc thử lại ngày mai; phần chấm Azure vẫn dùng bình thường.');
+    if (r.status === 404) throw new Error('Model AI không còn khả dụng. Vào Cài đặt › Gemini › Kiểm tra để chọn model khác.');
+    throw new Error('AI báo lỗi ' + r.status + (msg ? ': ' + msg : ''));
+  }
+  return r;
+}
+async function gemModels() {
+  const r = await gemFetch('models?pageSize=200');
+  const j = await r.json();
+  return (j.models || []).filter((m) => (m.supportedGenerationMethods || []).includes('generateContent') && !/embed|image|tts|audio|vision|live|veo|imagen|aqa/i.test(m.name));
+}
+function pickModel(ms) {
+  const names = ms.map((m) => m.name);
+  const pref = [/gemma-4.*31b/, /gemma-4.*27b/, /gemma-4/, /gemma-3.*27b/, /flash-lite/, /flash/];
+  for (const p of pref) { const f = names.filter((n) => p.test(n) && !/preview|exp/.test(n)); if (f.length) return f.sort().reverse()[0]; }
+  return names[0] || '';
+}
+const textOf = (j) => (j.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join('');
+function aiData(res) {
+  return JSON.stringify({
+    cau_chuan: res.ref, giong: S.accent,
+    diem: { tong: Math.round(res.O.pron), am_vi: Math.round(res.O.acc), troi_chay: Math.round(res.O.flu), ngu_dieu: res.O.pros != null ? Math.round(res.O.pros) : null },
+    tu: res.W.map((w, i) => ({ tu: w.disp, diem: Math.round(w.acc), loi: w.err !== 'None' ? w.err : undefined, ipa_chuan: w.ph.map((x) => x.p).join(''), gan_nhu: heard(w.ph), am_vi_yeu: w.ph.filter((x) => x.acc < 60).map((x) => x.p + ':' + Math.round(x.acc) + (subOf(x) ? '>' + subOf(x) : '')).join(' ') || undefined,
+      am_tiet: w.syl.length > 1 ? w.syl.map((s) => (s.g || s.s) + ':' + Math.round(s.dur * 1000) + 'ms') : undefined, dai_ms: Math.round((w.end - w.start) * 1000), ho_truoc_ms: i ? Math.round((w.start - res.W[i - 1].end) * 1000) : 0 })),
+    nhan_xet_san: res.C.filter((c) => !c.ai).map((c) => ({ tieu_chi: c.name, diem: c.v != null ? Math.round(c.v) : null, can_sua: c.fix.map((f) => f.where) }))
+  });
+}
+async function aiStress() {
+  const res = R.result; if (!res) return;
+  const cs = res.C.filter((c) => c.ai);
+  cs.forEach((c) => { c.loading = true; c.unavailable = null; });
+  rerenderCrits();
+  const prompt = `Bạn là giáo viên phát âm tiếng Anh cho người Việt. Dữ liệu chấm (JSON) từ Azure của một bản ghi shadowing:
+${aiData(res)}
+
+Hãy ƯỚC LƯỢNG hai tiêu chí, dựa trên thời lượng âm tiết (âm tiết nhấn thường dài hơn), điểm âm vị và kiến thức trọng âm chuẩn ${S.accent === 'en-US' ? 'Mỹ' : 'Anh'}:
+1) Trọng âm từ (word stress) của các từ nhiều âm tiết.
+2) Trọng âm câu (sentence stress): từ nội dung cần nhấn, từ chức năng cần đọc nhẹ.
+Không bịa: nếu dữ liệu không đủ để kết luận lỗi thì chỉ nêu điểm tốt hoặc ghi chú ngắn. Viết tiếng Việt, giữ thuật ngữ tiếng Anh, mỗi câu ngắn gọn.
+CHỈ trả về JSON đúng dạng sau, không thêm chữ nào khác:
+{"wordStress":{"score":0-100,"good":["..."],"fix":[{"where":"từ","said":"cách bạn nhấn, vd: AB-out","want":"cách đúng, vd: a-BOUT","how":"cách sửa"}]},"sentenceStress":{"score":0-100,"good":["..."],"fix":[{"where":"...","said":"...","want":"...","how":"..."}]}}`;
+  try {
+    const r = await gemFetch(S.gemModel + ':generateContent', { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.2, maxOutputTokens: 1200 } });
+    const t = textOf(await r.json());
+    const j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+    if (R.result !== res) return;
+    const map = { wstress: j.wordStress, sstress: j.sentenceStress };
+    for (const c of cs) {
+      const d = map[c.key] || {};
+      c.loading = false; c.done = true;
+      c.v = typeof d.score === 'number' ? Math.max(0, Math.min(100, d.score)) : null;
+      c.good = (d.good || []).map(String).slice(0, 4);
+      c.fix = (d.fix || []).slice(0, 4).map((f) => {
+        const w = res.W.find((x) => norm(x.word) === norm(String(f.where || '').split(/[\s,]/)[0]));
+        return { where: String(f.where || ''), said: String(f.said || ''), want: String(f.want || ''), how: String(f.how || ''), seg: w ? { s: w.start - 0.08, e: w.end + 0.12 } : null, sample: w ? String(f.where || '') : '', sev: 65 };
+      });
+    }
+  } catch (e) {
+    if (R.result !== res) return;
+    cs.forEach((c) => { c.loading = false; c.unavailable = 'Chưa ước lượng được: ' + e.message; });
+  }
+  rerenderCrits();
+}
+function prepAI(res) {
+  const msg = !S.gemKey || !S.gemModel ? 'Thêm Gemini key (miễn phí) trong Cài đặt để AI ước lượng phần này.' : !S.aiAuto ? 'Đang tắt "Tự ước lượng trọng âm bằng AI" trong Cài đặt.' : null;
+  if (msg) res.C.filter((c) => c.ai).forEach((c) => c.unavailable = msg);
+}
+function paintAI() {
+  const res = R.result; const st = res.ai;
+  $('#aiCard').classList.remove('hidden');
+  $('#aiState').innerHTML = st.state === 'run' ? '<span class="spinner"></span> đang viết…' : st.state === 'err' ? '' : 'xong';
+  const t = esc(st.text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^#+\s*/gm, '').replace(/^\s*[-*]\s+/gm, '• ');
+  $('#aiText').innerHTML = st.state === 'err' ? `<span style="color:var(--red-ink)">${esc(st.err)}</span>` : (t || '<span class="note">Đang kết nối…</span>');
+}
+async function aiDeep() {
+  const res = R.result; if (!res) return;
+  if (!S.gemKey || !S.gemModel) return say('Chưa có Gemini key. Thêm key miễn phí trong Cài đặt để dùng nút này.', openSettingsAct);
+  if (res.ai?.state === 'run') return;
+  res.ai = { state: 'run', text: '' }; paintAI();
+  $('#aiCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  const prompt = `Bạn là giáo viên phát âm tiếng Anh giỏi, hiểu rõ lỗi điển hình của người Việt. Học viên vừa shadowing câu sau và đây là dữ liệu chấm (JSON) từ Azure cùng nhận xét sẵn có:
+${aiData(res)}
+
+Viết nhận xét sâu bằng tiếng Việt (giữ thuật ngữ tiếng Anh như final consonant, linking, word stress), 150–250 từ, gồm:
+1. Một câu tổng quan thật cụ thể.
+2. 2–3 vấn đề quan trọng nhất, giải thích VÌ SAO người Việt hay mắc (so với tiếng Việt), chỉ đúng từ trong câu.
+3. Một bài luyện 5 phút cụ thể cho chính câu này (tách cụm, tốc độ, số lần lặp).
+Không chào hỏi, không lặp lại bảng điểm, không bịa lỗi không có trong dữ liệu. Có thể dùng **in đậm** cho ý chính.`;
+  try {
+    const r = await gemFetch(S.gemModel + ':streamGenerateContent?alt=sse', { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.5, maxOutputTokens: 1500 } });
+    const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '';
+    for (;;) {
+      const { value, done } = await rd.read(); if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let k; while ((k = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, k).trim(); buf = buf.slice(k + 1);
+        if (!line.startsWith('data:')) continue;
+        try { res.ai.text += textOf(JSON.parse(line.slice(5))); } catch (e) {}
+      }
+      if (R.result === res) paintAI();
+    }
+    res.ai.state = 'done';
+  } catch (e) { res.ai.state = 'err'; res.ai.err = e.message; }
+  if (R.result === res) paintAI();
+}
+
+/* ---------------- settings UI ---------------- */
+const REGIONS = [['southeastasia', 'Southeast Asia (Singapore)'], ['eastasia', 'East Asia (Hong Kong)'], ['japaneast', 'Japan East'], ['japanwest', 'Japan West'], ['koreacentral', 'Korea Central'], ['australiaeast', 'Australia East'], ['centralindia', 'Central India'], ['eastus', 'East US'], ['eastus2', 'East US 2'], ['westus', 'West US'], ['westus2', 'West US 2'], ['westus3', 'West US 3'], ['centralus', 'Central US'], ['canadacentral', 'Canada Central'], ['westeurope', 'West Europe'], ['northeurope', 'North Europe'], ['uksouth', 'UK South'], ['francecentral', 'France Central'], ['germanywestcentral', 'Germany West Central'], ['swedencentral', 'Sweden Central'], ['switzerlandnorth', 'Switzerland North'], ['brazilsouth', 'Brazil South']];
+$('#azRegion').innerHTML = REGIONS.map(([v, l]) => `<option value="${v}">${l} · ${v}</option>`).join('');
+function syncSettingsUI() {
+  $('#azKey').value = S.azKey; $('#azRegion').value = S.azRegion; $('#gemKey').value = S.gemKey;
+  $('#streamToggle').checked = S.stream; $('#aiAutoToggle').checked = S.aiAuto;
+  $$('#accentSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === S.accent));
+  $$('#themeSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === S.theme));
+  const gm = $('#gemModel');
+  if (S.gemModel && ![...gm.options].some((o) => o.value === S.gemModel)) gm.innerHTML = `<option value="${esc(S.gemModel)}">${esc(S.gemModel.replace('models/', ''))}</option>`;
+  gm.value = S.gemModel;
+  $('#accentPill').textContent = S.accent === 'en-US' ? 'US' : 'UK';
+  renderQuota();
+}
+function openSettings() { syncSettingsUI(); $('#settings').classList.remove('hidden'); document.body.style.overflow = 'hidden'; $('#settings [data-close]').focus(); }
+function closeSettings() { $('#settings').classList.add('hidden'); document.body.style.overflow = ''; }
+$$('[data-open=settings]').forEach((b) => b.onclick = openSettings);
+$$('[data-close=settings]').forEach((b) => b.onclick = closeSettings);
+$('#azKey').addEventListener('change', (e) => { S.azKey = e.target.value.trim(); saveS(); $('#azStatus').textContent = ''; });
+$('#azRegion').addEventListener('change', (e) => { S.azRegion = e.target.value; saveS(); $('#azStatus').textContent = ''; });
+$('#azShow').onclick = () => { const i = $('#azKey'); i.type = i.type === 'password' ? 'text' : 'password'; };
+$('#gemKey').addEventListener('change', (e) => { S.gemKey = e.target.value.trim(); saveS(); });
+$('#gemModel').addEventListener('change', (e) => { S.gemModel = e.target.value; saveS(); });
+$('#streamToggle').addEventListener('change', (e) => { S.stream = e.target.checked; saveS(); });
+$('#aiAutoToggle').addEventListener('change', (e) => { S.aiAuto = e.target.checked; saveS(); });
+$$('#accentSeg button').forEach((b) => b.onclick = () => { S.accent = b.dataset.v; saveS(); syncSettingsUI(); });
+$$('#themeSeg button').forEach((b) => b.onclick = () => { S.theme = b.dataset.v; saveS(); applyTheme(); syncSettingsUI(); drawWave(); });
+$('#accentPill').onclick = () => { S.accent = S.accent === 'en-US' ? 'en-GB' : 'en-US'; saveS(); syncSettingsUI(); say('Giọng chuẩn: ' + (S.accent === 'en-US' ? 'US (Mỹ)' : 'UK (Anh)'), { info: true }); };
+$('#quotaReset').onclick = () => { store.set('shadow.usage', { month: monthKey(), sec: 0 }); renderQuota(); say('Đã đặt lại bộ đếm hạn mức trên máy này.', { info: true }); };
+$('#azTest').onclick = async () => {
+  S.azKey = $('#azKey').value.trim(); S.azRegion = $('#azRegion').value; saveS();
+  const st = $('#azStatus');
+  if (!S.azKey) { st.className = 'bad'; st.textContent = 'Chưa nhập key.'; return; }
+  st.className = 'note'; st.innerHTML = '<span class="spinner"></span> Đang kiểm tra…';
+  try {
+    await waitSDK();
+    const sess = azSession('', false); sess.feed(new Int16Array(8000)); sess.close();
+    const out = await withTimeout(sess.done, 15000); addUsage(out.sec);
+    if (out.err) { st.className = 'bad'; st.textContent = azErrMsg(out.err); }
+    else { st.className = 'ok'; st.textContent = '✓ Key hợp lệ · đã lưu trên máy này'; }
+  } catch (e) { st.className = 'bad'; st.textContent = e.message === 'sdk' ? 'Chưa tải được thư viện Azure, kiểm tra mạng.' : e.message === 'timeout' ? 'Azure không phản hồi, kiểm tra mạng và Region.' : e.message; }
+};
+$('#gemTest').onclick = async () => {
+  S.gemKey = $('#gemKey').value.trim(); saveS();
+  const st = $('#gemStatus');
+  if (!S.gemKey) { st.className = 'bad'; st.textContent = 'Chưa nhập key.'; return; }
+  st.className = 'note'; st.innerHTML = '<span class="spinner"></span> Đang kiểm tra…';
+  try {
+    const ms = await gemModels();
+    if (!ms.length) throw new Error('Key hợp lệ nhưng không có model nào dùng được.');
+    const pick = S.gemModel && ms.some((m) => m.name === S.gemModel) ? S.gemModel : pickModel(ms);
+    $('#gemModel').innerHTML = ms.map((m) => `<option value="${esc(m.name)}">${esc(m.displayName || m.name.replace('models/', ''))}</option>`).join('');
+    $('#gemModel').value = pick; S.gemModel = pick; saveS();
+    st.className = 'ok'; st.textContent = '✓ Key hợp lệ · đang dùng ' + pick.replace('models/', '');
+  } catch (e) { st.className = 'bad'; st.textContent = e.message === 'Failed to fetch' ? 'Không kết nối được Google, kiểm tra mạng.' : e.message; }
+};
+
+/* ---------------- keyboard ---------------- */
+document.addEventListener('keydown', (e) => {
+  const t = e.target, typing = t.matches?.('input,textarea,select,[contenteditable]');
+  if (e.key === 'Escape') { if (!$('#sheetWrap').classList.contains('hidden')) closeSheet(); else if (!$('#settings').classList.contains('hidden')) closeSettings(); return; }
+  if (typing) { if (t.id === 'refText' && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); doScore(); } return; }
+  if (!$('#settings').classList.contains('hidden') || !$('#sheetWrap').classList.contains('hidden')) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const v = document.body.dataset.view;
+  if (e.code === 'Space') {
+    if (t.tagName === 'BUTTON' && !R.recording) return; // let Space activate a focused button
+    e.preventDefault();
+    if (R.recording) stopRec();
+    else if (!isWide() && v === 'play') playPause();
+    else if (!isWide() && v !== 'record') return;
+    else startRec();
+    return;
+  }
+  if (!R.audio) return;
+  const k = e.key.toLowerCase();
+  if (k === 'p') playPause();
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); seek(cur() - 5); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); seek(cur() + 5); }
+  else if (k === 'a') setA();
+  else if (k === 'b') setB();
+  else if (e.key === 'Enter' && (isWide() || v === 'edit')) doScore();
+});
+
+/* ---------------- demo ---------------- */
+function demoSegs() {
+  // [word, startMs, durMs, acc, phonemes "p:acc>sub|...", syllables, breakBeforeMs, unexpected]
+  const spec = [
+    ['i', 120, 160, 96, 'aɪ:96'],
+    ['want', 300, 300, 52, 'w:90|ɑ:84|n:86|t:22'],
+    ['to', 620, 150, 88, 't:90|ə:86'],
+    ['think', 790, 330, 46, 'θ:24>t|ɪ:88|ŋ:81|k:34'],
+    ['about', 1200, 390, 72, 'ə:80|b:84|aʊ:92|t:58', [['ə', 110], ['baʊt', 280]]],
+    ['it', 1600, 150, 90, 'ɪ:90|t:86'],
+    ['at', 2350, 160, 86, 'æ:84|t:88', null, 600, 0.9],
+    ['the', 2520, 120, 88, 'ð:82|ə:90'],
+    ['end', 2780, 280, 66, 'ɛ:86|n:84|d:38'],
+    ['of', 3120, 160, 84, 'ə:86|v:80'],
+    ['the', 3290, 130, 86, 'ð:84|ə:88'],
+    ['day', 3430, 330, 94, 'd:92|eɪ:95']
+  ];
+  const T = 1e4;
+  const Words = spec.map(([w, s, d, a, ph, syl, brk, unexp]) => {
+    const P = ph.split('|').map((x) => { const [p, rest] = x.split(':'); const [v, sub] = rest.split('>'); const acc = +v; const nb = sub ? [{ Phoneme: sub, Score: 80 }, { Phoneme: p, Score: acc }] : [{ Phoneme: p, Score: Math.max(acc, 60) }]; return { Phoneme: p, PronunciationAssessment: { AccuracyScore: acc, NBestPhonemes: nb } }; });
+    return { Word: w, Offset: s * T, Duration: d * T, PronunciationAssessment: { AccuracyScore: a, ErrorType: 'None', Feedback: { Prosody: { Break: { ErrorTypes: unexp ? ['UnexpectedBreak'] : [], BreakLength: (brk || 0) * T, UnexpectedBreak: unexp ? { Confidence: unexp } : undefined }, Intonation: { ErrorTypes: [] } } } },
+      Syllables: (syl || [[ph.split('|').map((x) => x.split(':')[0]).join(''), d]]).map(([sy, dd]) => ({ Syllable: sy, Grapheme: sy, Duration: dd * T, PronunciationAssessment: { AccuracyScore: a } })), Phonemes: P };
+  });
+  return [{ DisplayText: 'I want to think about it at the end of the day.', Duration: 3800 * T, NBest: [{ Display: 'I want to think about it at the end of the day.', PronunciationAssessment: { AccuracyScore: 74, FluencyScore: 80, PronScore: 72, ProsodyScore: 74 }, Words }] }];
+}
+function runDemo() {
+  // synthetic 4s "speech-like" audio so playback buttons work in the demo
+  const rate = 16000, n = rate * 4, f = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const t = i / rate; const env = Math.max(0, Math.sin(Math.PI * ((t * 3) % 1))) * (t > 0.1 && t < 3.8 ? 1 : 0); f[i] = 0.25 * env * Math.sin(2 * Math.PI * (160 + 40 * Math.sin(t * 5)) * t); }
+  R.f32 = f; R.rate = rate; R.dur = 4; R.recId++; buildAudio();
+  document.body.classList.add('has-rec');
+  R.recog = { status: 'done', text: 'I wan to tink about it at the end of the day', segs: demoSegs() };
+  editFor = -1; enterEdit(); $('#refText').value = 'I want to think about it at the end of the day.'; renderDiff();
+  const res = analyze(demoSegs(), { ref: 'I want to think about it at the end of the day.', scripted: false });
+  res.ms = null; R.result = res; prepAI(res); renderResult(); go('result');
+  if (S.gemKey && S.gemModel && S.aiAuto) aiStress();
+}
+$('#demoBtn').onclick = runDemo;
+
+/* ---------------- boot ---------------- */
+syncSettingsUI();
+renderAB();
+if (!S.azKey) setTimeout(() => say('Chào bạn! Để chấm điểm, cần dán API key Azure miễn phí trong Cài đặt (có hướng dẫn từng bước). Ghi âm và nghe lại thì dùng được ngay.', { info: false, action: 'Mở Cài đặt', onAction: openSettings }), 600);
+window.addEventListener('offline', () => say('Mất mạng. Vẫn ghi âm và nghe lại được, nhưng chấm điểm cần có mạng.'));
+window.addEventListener('online', () => say('Đã có mạng trở lại.', { info: true }));
+addEventListener('resize', () => drawWave());
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (new URLSearchParams(location.search).has('demo')) runDemo();
+window.__shadow = { R, S, analyze, demoSegs };
+}
+</script>
+</body>
+</html>
