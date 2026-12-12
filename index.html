@@ -1342,7 +1342,7 @@ $('#sheetWrap').addEventListener('click', (e) => { if (e.target.id === 'sheetWra
 const GEM = 'https://generativelanguage.googleapis.com/v1beta/';
 async function gemFetch(path, body, stream) {
   if (!navigator.onLine) throw new Error('Mất mạng, không gọi được AI.');
-  const r = await fetch(GEM + path, { method: body ? 'POST' : 'GET', headers: Object.assign({ 'x-goog-api-key': S.gemKey.trim() }, body ? { 'Content-Type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined });
+  const r = await fetch(GEM + path, { signal: AbortSignal.timeout ? AbortSignal.timeout(stream ? 60000 : 25000) : undefined, method: body ? 'POST' : 'GET', headers: Object.assign({ 'x-goog-api-key': S.gemKey.trim() }, body ? { 'Content-Type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined });
   if (!r.ok) {
     let msg = ''; try { msg = (await r.json()).error?.message || ''; } catch (e) {}
     if (r.status === 400 && /key/i.test(msg) || r.status === 401 || r.status === 403) throw new Error('Gemini key sai hoặc chưa bật. Kiểm tra lại trong Cài đặt.');
@@ -1359,8 +1359,8 @@ async function gemModels() {
 }
 function pickModel(ms) {
   const names = ms.map((m) => m.name);
-  const pref = [/gemma-4.*31b/, /gemma-4.*27b/, /gemma-4/, /gemma-3.*27b/, /flash-lite/, /flash/];
-  for (const p of pref) { const f = names.filter((n) => p.test(n) && !/preview|exp/.test(n)); if (f.length) return f.sort().reverse()[0]; }
+  const pref = [/gemini-3\.5-flash-lite$/, /flash-lite-latest$/, /gemini-[\d.]+-flash-lite$/, /flash-lite/, /gemma-4/, /flash/];
+  for (const p of pref) { const f = names.filter((n) => p.test(n) && !/preview|exp|tts|image/.test(n)); if (f.length) return f.sort().reverse()[0]; }
   return names[0] || '';
 }
 const textOf = (j) => (j.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join('');
@@ -1405,7 +1405,8 @@ CHỈ trả về JSON đúng dạng sau, không thêm chữ nào khác:
     }
   } catch (e) {
     if (R.result !== res) return;
-    cs.forEach((c) => { c.loading = false; c.unavailable = 'Chưa ước lượng được: ' + e.message; });
+    const m = e.name === 'TimeoutError' ? 'AI phản hồi quá lâu. Vào Cài đặt › Gemini › Kiểm tra để app chọn model nhanh hơn.' : e.message;
+    cs.forEach((c) => { c.loading = false; c.unavailable = 'Chưa ước lượng được: ' + m; });
   }
   rerenderCrits();
 }
@@ -1448,7 +1449,7 @@ Không chào hỏi, không lặp lại bảng điểm, không bịa lỗi không
       if (R.result === res) paintAI();
     }
     res.ai.state = 'done';
-  } catch (e) { res.ai.state = 'err'; res.ai.err = e.message; }
+  } catch (e) { res.ai.state = 'err'; res.ai.err = e.name === 'TimeoutError' ? 'AI phản hồi quá lâu, thử lại sau.' : e.message; }
   if (R.result === res) paintAI();
 }
 
