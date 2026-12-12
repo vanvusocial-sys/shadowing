@@ -1129,9 +1129,9 @@ function analyze(segs, { ref, scripted }) {
     const span = spoken.length ? spoken[spoken.length - 1].end - spoken[0].start - pause : 0;
     const wps = span > 0 ? spoken.length / span : 0;
     if (!fix.some((f) => f.said.startsWith('ngắt'))) good.push('Không ngập ngừng hay ngắt sai chỗ.');
-    if (wps >= 2 && wps <= 4.2) good.push(`Tốc độ ${vnNum(wps)} từ/giây, gần tốc độ nói tự nhiên.`);
+    if (wps >= 2 && wps <= 5) good.push(`Tốc độ ${vnNum(wps)} từ/giây, gần tốc độ nói tự nhiên.`);
     else if (wps > 0 && wps < 2) fix.push({ where: 'cả câu', said: vnNum(wps) + ' từ/giây', want: 'khoảng 2,5–3 từ/giây', how: 'Bạn nói hơi chậm. Luyện từng cụm 3–4 từ cho trôi rồi ghép lại, đọc nhẹ các từ ngắn (to, of, the) để tăng tốc tự nhiên.', seg: null, sample: '', sev: 65 });
-    else if (wps > 4.2) fix.push({ where: 'cả câu', said: vnNum(wps) + ' từ/giây', want: 'khoảng 2,5–3 từ/giây', how: 'Bạn nói hơi nhanh, dễ nuốt âm. Chậm lại một chút để giữ đủ âm cuối.', seg: null, sample: '', sev: 70 });
+    else if (wps > 5) fix.push({ where: 'cả câu', said: vnNum(wps) + ' từ/giây', want: 'khoảng 2,5–3 từ/giây', how: 'Bạn nói hơi nhanh, dễ nuốt âm. Chậm lại một chút để giữ đủ âm cuối.', seg: null, sample: '', sev: 70 });
     if (O.comp != null && O.comp >= 95) good.push('Nói đủ toàn bộ câu.');
     C.push({ key: 'flu', name: 'Trôi chảy, ngắt nghỉ', v: O.flu, tag: 'Azure', good, fix });
     fixes.push(...fix);
@@ -1143,7 +1143,7 @@ function analyze(segs, { ref, scripted }) {
     const per = (arr) => arr.reduce((s, w) => s + (w.end - w.start) / w.ph.length, 0) / (arr.length || 1);
     if (fw.length >= 2 && cw.length >= 2) {
       const r = per(fw) / per(cw);
-      if (r > 0.85) fix.push({ where: [...new Set(fw.map((w) => norm(w.word)))].slice(0, 5).join(', '), said: 'đọc rõ, đều như từ chính', want: 'đọc nhẹ, nhanh (/tə/, /ət/, /ðə/, /əv/…)', how: 'Tiếng Anh có nhịp nhấn: từ chức năng đọc lướt, nguyên âm thành /ə/, để dồn sức cho từ chính (' + cw.slice(0, 4).map(wl).join(', ') + '). Đừng đọc đều từng từ như tiếng Việt.', seg: null, sample: '', sev: 62 });
+      if (r > 0.95 && !(O.pros != null && O.pros >= 85)) fix.push({ where: [...new Set(fw.map((w) => norm(w.word)))].slice(0, 5).join(', '), said: 'đọc rõ, đều như từ chính', want: 'đọc nhẹ, nhanh (/tə/, /ət/, /ðə/, /əv/…)', how: 'Tiếng Anh có nhịp nhấn: từ chức năng đọc lướt, nguyên âm thành /ə/, để dồn sức cho từ chính (' + cw.slice(0, 4).map(wl).join(', ') + '). Đừng đọc đều từng từ như tiếng Việt.', seg: null, sample: '', sev: 62 });
       else good.push('Từ chức năng (to, the, of…) được đọc nhẹ và nhanh hơn từ chính, nhịp tự nhiên.');
     }
     if (O.pros != null) {

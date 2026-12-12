@@ -1,5 +1,5 @@
 // Shadowing PWA service worker: app shell cache-first, APIs always network.
-const VERSION = 'shadowing-v1';
+const VERSION = 'shadowing-v2';
 const SHELL = [
   './',
   './index.html',
